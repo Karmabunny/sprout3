@@ -172,21 +172,7 @@ class OpenAiApi implements AiApiInterface
             $config = Kohana::config('openai.chat_completion') ?? [];
         }
 
-        $data = [
-            'model' => $config['model'] ?? 'gpt-4o-mini',
-            'max_tokens' => $config['max_tokens'] ?? 500,
-            'messages' => $prompt,
-        ];
-
-        // If the model begins with 'o1' we need to replace 'max_tokens' with 'max_completion_tokens'
-        if (str_starts_with($data['model'], 'o')) {
-            $data['max_completion_tokens'] = $data['max_tokens'];
-            unset($data['max_tokens']);
-        }
-
-        if (!empty($config['response_format'])) {
-            $data['response_format'] = $config['response_format'];
-        }
+        $data = self::buildChatCompletionData($prompt, $config);
 
         $url = 'chat.completion';
         self::logRequest(__function__, $url, $data);
@@ -212,6 +198,37 @@ class OpenAiApi implements AiApiInterface
         self::$_last_response = $response;
 
         return $response['choices'][0]['message']['content'] ?? end($response['choices'])['delta']['content'] ?? '';
+    }
+
+
+    /**
+     * Build chat parameters, translating legacy token limits for reasoning models.
+     */
+    protected static function buildChatCompletionData(array $prompt, array $config): array
+    {
+        $model = $config['model'] ?? 'gpt-6-luna';
+        $data = [
+            'model' => $model,
+            'messages' => $prompt,
+        ];
+
+        if (isset($config['max_completion_tokens'])) {
+            $data['max_completion_tokens'] = $config['max_completion_tokens'];
+        } elseif (str_starts_with($model, 'o') || str_starts_with($model, 'gpt-6')) {
+            $data['max_completion_tokens'] = $config['max_tokens'] ?? 500;
+        } else {
+            $data['max_tokens'] = $config['max_tokens'] ?? 500;
+        }
+
+        if (isset($config['reasoning_effort'])) {
+            $data['reasoning_effort'] = $config['reasoning_effort'];
+        }
+
+        if (!empty($config['response_format'])) {
+            $data['response_format'] = $config['response_format'];
+        }
+
+        return $data;
     }
 
 
