@@ -10,5 +10,7 @@ $config['secret_key'] = '';
  * Config options for chat completion requests
  */
 $config['chat_completion'] = [
-    'max_tokens' => 3000,
+    'model' => 'gpt-6-luna',
+    'max_completion_tokens' => 3000,
+    'reasoning_effort' => 'none',
 ];
