@@ -2487,7 +2487,7 @@ input[type=range]::-moz-focus-outer {
     content: " ";
     background-image: url(../../../media/images/form-icons.svg);
     background-repeat: no-repeat, no-repeat;
-    background-position: top -710px left 1px;
+    background-position: top -700px left 1px;
     width: 20px;
     height: 20px;
     margin: -2px 0 0 -1px;
