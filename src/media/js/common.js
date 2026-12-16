@@ -53,37 +53,6 @@ $(document).ready(function() {
         });
     });
 
-
-    // Expando divs
-    $('div.expando').each(function() {
-        var $div = $(this);
-        var $expander = $(this).prev('h2,h3,h4');
-        var $close = $('<button type="button" class="expando__close">Close</button>');
-
-        $close.appendTo($div);
-
-        if ($expander.length == 0) {
-            $expander = $(
-                '<button type="button" class="expando-open expando-open--button">'
-                + '<span class="expando-open__icon"></span>'
-                + ($(this).attr('title') ? $(this).attr('title') : 'More information')
-                + '</button>'
-            );
-            $expander.insertBefore(this);
-        } else if ($expander.is('h2,h3,h4')) {
-            $expander.addClass('expando-open expando-open--heading');
-            $expander.prepend($('<span class="expando-open__icon"></span>'));
-        }
-
-        $expander.add($close).click(function() {
-            $div.toggleClass('expando--expanded');
-            $expander.toggleClass("expando-open--expanded");
-            return false;
-        });
-
-    });
-
-
     // Refine bar
     $(".refine-advanced-button").click(function(){
         $(this).siblings(".refine-list").toggleClass("refine-list-advanced-visible");
@@ -103,6 +72,8 @@ $(document).ready(function() {
             closeOnBgClick: false,
         });
     }
+
+    initExpandos($('body'), true);
 });
 
 
@@ -168,4 +139,75 @@ class Sanitise
 
 		return obj;
 	}
+}
+
+
+
+/**
+ * Initialise expandos
+ *
+ * @param {jQuery} $container Wrapper for where to apply expandos
+ * @param {bool} button Include close button
+ * @return {void}
+ */
+function initExpandos($container, button)
+{
+    button = button || false;
+
+    // Expando divs
+    $container.find('div.expando').each(function()
+    {
+        var $div = $(this);
+        var $expander = $(this).prev('h2,h3');
+
+        if ($expander.length == 0)
+        {
+            $(this).before('<p><a href="javascript:;">' + ($(this).attr('title') ? $(this).attr('title') : 'More information') + '</a></p>');
+            $expander = $(this).prev().find('a');
+        }
+
+        if ($expander.is('a'))
+        {
+            $expander.addClass('expando-opener-link');
+            $expander.parent().addClass('expando-opener-para');
+
+            $expander.click(function()
+            {
+                $div.toggle();
+                $div.toggleClass('expanded');
+                $expander.toggle();
+                $expander.toggleClass('expanded');
+                $expander.parent().toggleClass('expanded');
+                return false;
+            });
+        }
+        else if ($expander.is('h2,h3'))
+        {
+            $expander.addClass('expando-opener-heading');
+            $expander.css('cursor', 'pointer');
+
+            $expander.click(function()
+            {
+                $div.toggle();
+                $div.toggleClass('expanded');
+                $expander.toggleClass('expanded');
+                return false;
+            });
+        }
+
+        $div.hide();
+
+        if (button)
+        {
+            var $close = $('<p><a href="javascript:;">Close</a></p>');
+            $close.appendTo($div);
+            $close.addClass('expando-closer-para');
+            $close.find('a').addClass('expando-closer-link');
+
+            $close.click(function()
+            {
+                $expander.click();
+            });
+        }
+    });
 }
