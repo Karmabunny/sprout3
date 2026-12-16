@@ -904,16 +904,38 @@ table.checkbox-list td.check {
 /* Expandos */
 h3.expando-link-closed {
 	padding-left: 20px;
-	background: url(../images/icons-16x16/go-down.png) no-repeat left center;
+	background: url(/media/images/form-icons.svg) no-repeat 0 -262px;
+	height: 22px;
+	vertical-align: middle;
+	position: relative;
+}
+
+h3.expando-link-closed.expanded,
+h3.expando-link-open {
+	padding-left: 20px;
+	background: none;
 	height: 22px;
 	vertical-align: middle;
 }
 
-h3.expando-link-open {
-	padding-left: 20px;
-	background: url(../images/icons-16x16/go-up.png) no-repeat left center;
+h3.expando-link-closed.expanded:before {
+	background: url(/media/images/form-icons.svg) no-repeat 0 -262px;
+	display: block;
+	width: 20px;
 	height: 22px;
-	vertical-align: middle;
+	content: "";
+	position: absolute;
+	left: 0;
+	transform: scaleY(-1);
+	top: 15px;
+}
+
+.expando-closer-link:before {
+	display: inline-block;
+	background: url(/media/images/form-icons.svg) no-repeat 0 -1010px;
+	width: 20px;
+	height: 22px;
+	content: "";
 }
 
 div.expando {
