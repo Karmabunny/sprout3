@@ -91,6 +91,7 @@ use Sprout\Helpers\Validator;
 use Sprout\Helpers\Validity;
 use Sprout\Helpers\PhpView;
 use Sprout\Helpers\AI\OpenAiApi;
+use Sprout\Helpers\Jquery;
 use Sprout\Helpers\Media;
 use Sprout\Helpers\Security;
 use Sprout\Helpers\WorkerCtrl;
@@ -3261,7 +3262,7 @@ class DbToolsController extends Controller
             }
         }
 
-        Needs::fileGroup('jquery.ui.min');
+        Needs::addHeadNeed(Jquery::script('jqueryui', 'admin'));
 
         $content = new PhpView('sprout/dbtools/skin_test_content');
         $email = new PhpView('sprout/email/testing_long');
