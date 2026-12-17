@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
     $.jstree.defaults.contextmenu.show_at_node = false;
     $.jstree.defaults.contextmenu.items = function(obj) {
         var ref = $.jstree.reference('#jstree_demo_div');
@@ -65,7 +65,7 @@ $(document).ready(function() {
         ]
     });
 
-    $('#main-form').submit(function() {
+    $('#main-form').on('submit', function() {
         var ref = $.jstree.reference('#jstree_demo_div');
 
         var data = [];

@@ -40,9 +40,9 @@ if(typeof jQuery != 'undefined') {
 
         function normalize() {
             if (arguments.length == 1) {
-                return new Date(1988, 7, 24, arguments[0].getHours(), arguments[0].getMinutes(), 00);
+                return new Date(1988, 7, 24, arguments[0].getHours(), arguments[0].getMinutes(), 0);
             } else if (arguments.length == 2) {
-                return new Date(1988, 7, 24, arguments[0], arguments[1], 00);
+                return new Date(1988, 7, 24, arguments[0], arguments[1], 0);
             } else {
                 return new Date(1988, 7, 24);
             }
@@ -56,20 +56,19 @@ if(typeof jQuery != 'undefined') {
                                     .addClass('ui-corner-all ui-helper-hidden')
                                     .appendTo('body');
 
-            if ($.fn.jquery >= '1.4.2') {
-                widget.ui.delegate('a', 'mouseenter.timepicker', function(event) {
-                    // passing false instead of an instance object tells the function
-                    // to use the current instance
-                    widget.activate(false, $(this).parent());
-                }).delegate('a', 'mouseleave.timepicker', function(event) {
-                    widget.deactivate(false);
-                }).delegate('a', 'click.timepicker', function(event) {
-                    event.preventDefault();
-                    widget.select(false, $(this).parent());
-                });
-            }
 
-            widget.ui.bind('click.timepicker, scroll.timepicker', function(event) {
+            widget.ui.on('mouseenter.timepicker', 'a', function(event) {
+                // passing false instead of an instance object tells the function
+                // to use the current instance
+                widget.activate(false, $(this).parent());
+            }).on('mouseleave.timepicker', 'a', function(event) {
+                widget.deactivate(false);
+            }).on('click.timepicker', 'a', function(event) {
+                event.preventDefault();
+                widget.select(false, $(this).parent());
+            });
+
+            widget.ui.on('click.timepicker, scroll.timepicker', function(event) {
                 clearTimeout(widget.closing);
             });
         };
@@ -220,7 +219,7 @@ if(typeof jQuery != 'undefined') {
                     setTime: function(time) {return widget.setTime(i, time);}
                 });
 
-                i.element.bind('keydown.timepicker', function(event) {
+                i.element.on('keydown.timepicker', function(event) {
                     switch (event.which || event.keyCode) {
                         case widget.keyCode.ENTER:
                         case widget.keyCode.NUMPAD_ENTER:
@@ -246,11 +245,11 @@ if(typeof jQuery != 'undefined') {
                             }
                             break;
                     }
-                }).bind('focus.timepicker', function(event) {
+                }).on('focus.timepicker', function(event) {
                     i.open();
-                }).bind('blur.timepicker', function(event) {
+                }).on('blur.timepicker', function(event) {
                     i.close();
-                }).bind('change.timepicker', function(event) {
+                }).on('change.timepicker', function(event) {
                     if (i.closed()) {
                         i.setTime($.fn.timepicker.parseTime(i.element.val()));
                     }
@@ -372,11 +371,11 @@ if(typeof jQuery != 'undefined') {
                     if ($.fn.jquery < '1.4.2') {
                         widget.ui.children().remove();
                         widget.ui.append(i.items);
-                        widget.ui.find('a').bind('mouseover.timepicker', function(event) {
+                        widget.ui.find('a').on('mouseover.timepicker', function(event) {
                             widget.activate(i, $(this).parent());
-                        }).bind('mouseout.timepicker', function(event) {
+                        }).on('mouseout.timepicker', function(event) {
                             widget.deactivate(i);
-                        }).bind('click.timepicker', function(event) {
+                        }).on('click.timepicker', function(event) {
                             event.preventDefault();
                             widget.select(i, $(this).parent());
                         });
@@ -437,7 +436,7 @@ if(typeof jQuery != 'undefined') {
             destroy: function(i) {
                 var widget = this;
                 widget.close(i, true);
-                return i.element.unbind('.timepicker').data('TimePicker', null);
+                return i.element.off('.timepicker').data('TimePicker', null);
             },
 
             getTime: function(i) {
@@ -451,7 +450,7 @@ if(typeof jQuery != 'undefined') {
                     i.element.val($.fn.timepicker.formatTime(i.options.timeFormat, time));
                     // custom change event and change callback
                     i.element.trigger('time-change', [time]);
-                    if ($.isFunction(i.options.change)) {
+                    if (typeof i.options.change === 'function') {
                         i.options.change.apply(i.element, [time]);
                     }
                 }
@@ -673,7 +672,7 @@ function fb_timepicker($elem, mintime, maxtime, interval) {
 
 		$e.find('.tm').timepicker({timeFormat:'h:mm p', minTime: mintime, maxTime: maxtime, interval: interval});
 
-		$e.find('.tm').bind('time-change', function(e, d) {
+		$e.find('.tm').on('time-change', function(e, d) {
 			if (d == false) {
 				$e.find('.hid').val('');
 			} else {
@@ -681,7 +680,7 @@ function fb_timepicker($elem, mintime, maxtime, interval) {
 			}
 		});
 
-		$e.find('.tm').bind('change', function() {
+		$e.find('.tm').on('change', function() {
 			if ($(this).val() === '') $e.find('.hid').val('');
 		});
 

@@ -1,12 +1,12 @@
-$(document).ready(function() {
+$(function() {
     $("table.main-list").tablesorter();
 
-    $(window).resize(function() {
+    $(window).on('resize', function() {
         $('div.sqlresult').width($('#main-content').width());
-    }).resize();
+    }).trigger('resize');
 });
 
-$(document).ready(function() {
+$(function() {
     // Statements that write to, or restructure, the database
     var DESTRUCTIVE = /\b(ALTER|CREATE|DELETE|DROP|GRANT|INSERT|RENAME|REPLACE|REVOKE|TRUNCATE|UPDATE)\b/i;
 
@@ -19,7 +19,7 @@ $(document).ready(function() {
     var $form = $sql.closest('form');
     var $submit = $form.find('.save');
 
-    var environment = $.trim(String($form.data('environment') || '')).toLowerCase();
+    var environment = String($form.data('environment') || '').trim().toLowerCase();
     var confirm_destructive = $.inArray(environment, SAFE_ENVIRONMENTS) === -1;
 
     var isDestructive = function() {
@@ -51,8 +51,8 @@ $(document).ready(function() {
 });
 
 // Variable replacement new row button
-$(document).ready(function(){
-    $(".variable-replacement-button-add-row").click(function(){
+$(function(){
+    $(".variable-replacement-button-add-row").on('click', function(){
         var idx = $('.variable-replacement-row').length;
         var $new_row = $('.variable-replacement-row:first-child').clone();
 
@@ -69,7 +69,7 @@ $(document).ready(function(){
     });
 });
 
-$(document).ready(function() {
+$(function() {
     // Textarea inserting fun
     jQuery.fn.extend({
         insertAtCaret: function(myValue){
@@ -103,14 +103,14 @@ $(document).ready(function() {
     var clicks = 0, single_click = null;
 
     // Double-click on a table -> insert table name
-    $('select.table-list').dblclick(function() {
+    $('select.table-list').on('dblclick', function() {
         clicks = 0;
         $('#table-details').hide();
         $('textarea.sql').insertAtCaret($(this).val());
     });
 
     // Load column list when table clicked
-    $('select.table-list').click(function() {
+    $('select.table-list').on('click', function() {
         var db_table = $(this).val();
         db_table = db_table.replace('~', '');
 
@@ -174,12 +174,12 @@ $(document).ready(function() {
         }, 200);
     });
 
-    $('.button-hide-table-preview').click(function() {
+    $('.button-hide-table-preview').on('click', function() {
         $('#table-details').hide();
     });
 
     // Refine bar for table list
-    $('#table-list-wrap input').keyup(function() {
+    $('#table-list-wrap input').on('keyup', function() {
         var val = $(this).val();
         $('#table-list-wrap option').each(function() {
             if ($(this).val().indexOf(val) > -1) {

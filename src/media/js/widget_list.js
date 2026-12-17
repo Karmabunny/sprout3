@@ -499,7 +499,7 @@ function widget_list(field_name) {
  * Expand/collapse all button
  * Just calls uiExpandAll/uiCollapseAll to do the work
  */
-$(document).ready(function() {
+$(function() {
     $('.content-block-collapse-button').on('click', function() {
         var $btn = $(this);
         var $list = $("#" + $btn.attr("data-target"));

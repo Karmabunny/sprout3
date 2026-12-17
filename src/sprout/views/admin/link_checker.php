@@ -23,8 +23,8 @@ Form::setData(['send_to' => 'admins', 'email' => $email]);
 
 
 <script>
-$(document).ready(function() {
-    $('#main-form input[name=send_to]').change(function() {
+$(function() {
+    $('#main-form input[name=send_to]').on('change', function() {
         $('#main-form .group').hide();
         $('#main-form .group-' + $(this).val()).show();
     });

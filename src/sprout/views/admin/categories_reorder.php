@@ -27,7 +27,7 @@ if (empty($action)) {
 
 <!-- Sortable list -->
 <script type="text/javascript">
-$(document).ready(function() {
+$(function() {
     $("#page-reorder .tree-list").sortable({
         placeholder: 'ui-state-highlight'
     });

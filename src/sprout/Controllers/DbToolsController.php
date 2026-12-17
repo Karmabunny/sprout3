@@ -1198,8 +1198,8 @@ class DbToolsController extends Controller
     {
         ?>
         <script type="text/javascript">
-        $(document).ready(function() {
-            $('a.next-toggle').click(function() {
+        $(function() {
+            $('a.next-toggle').on('click', function() {
                 $(this).next().toggle();
                 return false;
             });
@@ -1217,7 +1217,7 @@ class DbToolsController extends Controller
         ?>
         <p><a class="preview" id="select-all-none" href="#">Select all/none</a></p>
         <script type="text/javascript">
-        $('#select-all-none').click(function(){
+        $('#select-all-none').on('click', function(){
             var all_checked = true;
             $("input[name*='tables[']").each(function() {
                 if (!$(this).prop('checked')) all_checked = false;

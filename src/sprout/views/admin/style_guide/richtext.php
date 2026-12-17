@@ -8,7 +8,7 @@ Needs::fileGroup('underscore');
 
 
 <script>
-$(document).ready(function() {
+$(function() {
     window.setTimeout(init, 1);         // Needs to be after TinyMCE has loaded
     function init() {
         var mce = tinymce.get('richtext');

@@ -2,7 +2,7 @@ function fb_datepicker_dropdowns($outer) {
     var $hid = $outer.find('input.hid');
 
     // Handle changes in value
-    $outer.find('select').change(function() {
+    $outer.find('select').on('change', function() {
         var val = '';
 
         val += $outer.find('.wy').val();
@@ -11,7 +11,7 @@ function fb_datepicker_dropdowns($outer) {
         val += '-';
         val += $outer.find('.wd').val();
 
-        $hid.val(val).change();
+        $hid.val(val).trigger('change');
     });
 
     // Initial value

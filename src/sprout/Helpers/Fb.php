@@ -413,10 +413,10 @@ class Fb
         $value = (float) Fb::getData($name);
         $div = "<div id=\"{$id}-count\">{$value}</div>";
         $out .= "<script type=\"text/javascript\">
-        $(document).ready(function() {
+        $(function() {
             $(\"#{$id}\").after('{$div}');
             $(\"#{$id}-count\").text($(\"#{$id}\").val());
-            $(\"#{$id}\").bind('change click', function() {
+            $(\"#{$id}\").on('change click', function() {
                 $(\"#{$id}-count\").text($(this).val());
             });
         });

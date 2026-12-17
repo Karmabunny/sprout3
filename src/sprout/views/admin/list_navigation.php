@@ -30,10 +30,10 @@ function nav_actions(elem) {
 
 }
 
-$(document).ready(function() {
+$(function() {
     var t = $('.sidebar-box-content ul');
 
-    $(t).find('LI A').mouseup(function(event) {
+    $(t).find('LI A').on('mouseup', function(event) {
         if (event.button == 2) {
             nav_actions(this);
         }

@@ -31,7 +31,7 @@
  * {
  * if ($td.is('.current-month') && thisDate.getDay() == 4) {
  *		var d = thisDate.getDate();
- *		$td.bind(
+ *		$td.on(
  *			'click',
  *			function()
  *			{
@@ -239,7 +239,7 @@
 					if (!alreadyExists && s.createButton) {
 						// create it!
 						controller.button = $('<a href="#" class="dp-choose-date" title="' + $.dpText.TEXT_CHOOSE_DATE + '">' + $.dpText.TEXT_CHOOSE_DATE + '</a>')
-								.bind(
+								.on(
 									'click',
 									function()
 									{
@@ -253,13 +253,13 @@
 
 					if (!alreadyExists && $this.is(':text')) {
 						$this
-							.bind(
+							.on(
 								'dateSelected',
 								function(e, selectedDate, $td)
 								{
 									this.value = selectedDate.asString();
 								}
-							).bind(
+							).on(
 								'change',
 								function()
 								{
@@ -274,7 +274,7 @@
 								}
 							);
 						if (s.clickInput) {
-							$this.bind(
+							$this.on(
 								'click',
 								function()
 								{
@@ -494,13 +494,13 @@
  *
  * @example $('.date-pick')
  *		.datePicker()
- *		.bind(
+ *		.on(
  *			'focus',
  *			function()
  *			{
  *				$(this).dpDisplay();
  *			}
- *		).bind(
+ *		).on(
  *			'blur',
  *			function()
  *			{
@@ -827,7 +827,7 @@
 					this._checkMouse = _checkMouse;
 
 					c._closeCalendar(true);
-					$(document).bind(
+					$(document).on(
 						'keydown.datepicker',
 						function(event)
 						{
@@ -858,7 +858,7 @@
 								$('<div class="dp-nav-prev"></div>')
 									.append(
 										$('<a class="dp-nav-prev-year" href="#" title="' + $.dpText.TEXT_PREV_YEAR + '">&lt;&lt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -866,7 +866,7 @@
 												}
 											),
 										$('<a class="dp-nav-prev-month" href="#" title="' + $.dpText.TEXT_PREV_MONTH + '">&lt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -877,7 +877,7 @@
 								$('<div class="dp-nav-next"></div>')
 									.append(
 										$('<a class="dp-nav-next-year" href="#" title="' + $.dpText.TEXT_NEXT_YEAR + '">&gt;&gt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -885,7 +885,7 @@
 												}
 											),
 										$('<a class="dp-nav-next-month" href="#" title="' + $.dpText.TEXT_NEXT_MONTH + '">&gt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -906,7 +906,7 @@
 				if (this.displayClose) {
 					$pop.append(
 						$('<a href="#" id="dp-close">' + $.dpText.TEXT_CLOSE + '</a>')
-							.bind(
+							.on(
 								'click',
 								function()
 								{
@@ -928,7 +928,7 @@
 						$pop.css('left', eleOffset.left + $ele.width() - $pop.width() + c.horizontalOffset);
 					}
 //					$('.selectee', this.context).focus();
-					$(document).bind('mousedown.datepicker', this._checkMouse);
+					$(document).on('mousedown.datepicker', this._checkMouse);
 				}
 
 			},
@@ -946,7 +946,7 @@
 
 				// add our click handlers to deal with it when the days are clicked...
 
-				$td.bind(
+				$td.on(
 					'click',
 					function()
 					{
@@ -962,7 +962,7 @@
 										function()
 										{
 											if (found) {
-												$(this).focus();
+												$(this).trigger('focus');
 												return false;
 											}
 											if (this == ele) {
@@ -1134,10 +1134,10 @@
 			{
 				if (!ele || ele == this.ele)
 				{
-					$(document).unbind('mousedown.datepicker');
-					$(document).unbind('keydown.datepicker');
+					$(document).off('mousedown.datepicker');
+					$(document).off('keydown.datepicker');
 					this._clearCalendar();
-					$('#dp-popup a').unbind();
+					$('#dp-popup a').off();
 					$('#dp-popup').empty().remove();
 					if (!programatic) {
 						$(this.ele).trigger('dpClosed', [this.getSelected()]);
@@ -1149,7 +1149,7 @@
 			_clearCalendar : function()
 			{
 				// TODO.
-				$('.dp-calendar td', this.context).unbind();
+				$('.dp-calendar td', this.context).off();
 				$('.dp-calendar', this.context).empty();
 			}
 		}
@@ -1220,7 +1220,7 @@
 
 	// clean-up
 	$(window)
-		.bind('unload', function() {
+		.on('unload', function() {
 			var els = $.event._dpCache || [];
 			for (var i in els) {
 				$(els[i].ele)._dpDestroy();
@@ -1260,13 +1260,13 @@ function fb_datepicker($elem) {
 		$lnk.datePicker({createButton:false, startDate:min, endDate:max});
 
 		// Bind clicks on the calendar
-		$lnk.bind('click', function() {
+		$lnk.on('click', function() {
 			$(this).dpDisplay();
 			return false;
 		});
 
 		// Changes to the datepicker -> text fields and hidden field
-		$lnk.bind('dateSelected', function(e, selectedDate, $td, state) {
+		$lnk.on('dateSelected', function(e, selectedDate, $td, state) {
 			if (! selectedDate) return;
 			$wd.val(selectedDate.getDate());
 			$wm.val(selectedDate.getMonth() + 1);
@@ -1275,7 +1275,7 @@ function fb_datepicker($elem) {
 		});
 
 		// Changes to the text fields -> date picker and hidden field
-		$e.find('.wd, .wm, .wy').bind('change', function(e) {
+		$e.find('.wd, .wm, .wy').on('change', function(e) {
 			var d = new Date($wy.val(), $wm.val() - 1, $wd.val());
 
 			if (!d || isNaN(d)) {
@@ -1323,24 +1323,24 @@ function fb_datetimepicker($elem) {
 		$e.find('.lnk').datePicker({createButton:false, startDate:min, endDate:max});
 		$e.find('.tm').timepicker({timeFormat:'h:mm p'});
 
-		$e.find('.lnk').bind('click', function() {
+		$e.find('.lnk').on('click', function() {
 			$(this).dpDisplay();
 			return false;
 		});
 
-		$e.find('.lnk').bind('dateSelected', function(e, selectedDate, $td, state) {
+		$e.find('.lnk').on('dateSelected', function(e, selectedDate, $td, state) {
 			if (! selectedDate) return;
 			$e.find('.wd').val(selectedDate.getDate());
 			$e.find('.wm').val(selectedDate.getMonth() + 1);
 			$e.find('.wy').val(selectedDate.getFullYear()).trigger('change');
 		});
 
-		$e.find('.tm').bind('time-change', function(e, d) {
+		$e.find('.tm').on('time-change', function(e, d) {
 			tm = d;
 			$e.find('.wy').trigger('change');
 		});
 
-		$e.find('.wd, .wm, .wy').bind('change', function(e) {
+		$e.find('.wd, .wm, .wy').on('change', function(e) {
 			var d = $e.find('.wd').val() + '/' + $e.find('.wm').val() + '/' + $e.find('.wy').val();
 			if (tm != false) {
 				d += tm.asString(' hh:min:ss');

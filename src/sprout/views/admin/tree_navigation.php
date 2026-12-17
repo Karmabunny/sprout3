@@ -36,7 +36,7 @@ function nav_actions(elem) {
 
 
 // Show the tree
-$(document).ready(function () {
+$(function () {
 
     $('#nav').fileTree({
         root: '/',

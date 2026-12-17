@@ -23,7 +23,7 @@ echo Needs::dynamicNeedsLoader();
 ?>
 
 <script type="text/javascript">
-    $(document).ready(function(){
+    $(function(){
         initTabs();
     });
 </script>
@@ -127,7 +127,7 @@ echo Needs::dynamicNeedsLoader();
 </div>
 
 <script>
-$(document).ready(function() {
+$(function() {
     init_fileselector_popup();
 });
 </script>

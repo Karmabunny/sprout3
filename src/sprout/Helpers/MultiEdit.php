@@ -160,7 +160,7 @@ class MultiEdit
 
         // Do output
         echo "<script type=\"text/javascript\">\n";
-        echo "$(document).ready(function() {\n";
+        echo "$(function() {\n";
         echo "    $('#multiedit-{$key}').multiedit(\n";
         echo '        ', (self::$post_add_func ?: 'null'), ",\n";
         echo '        ', json_encode($data), ",\n";

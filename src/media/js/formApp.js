@@ -291,6 +291,6 @@ var formApp = function () {
 
 }();
 
-$(document).ready(function () {
+$(function () {
     formApp.init();
 });

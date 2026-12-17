@@ -1,8 +1,8 @@
-$(document).ready(function() {
+$(function() {
     /**
     * Type change - show or hide sction
     **/
-    $('input[name=import_type]').change(function() {
+    $('input[name=import_type]').on('change', function() {
         var val = $('input[name=import_type]:checked').val();
 
         $('.import-type').hide();
@@ -15,7 +15,7 @@ $(document).ready(function() {
     /**
     * Main form submit - kill off  fields from other sections
     **/
-    $('#main-form').submit(function() {
+    $('#main-form').on('submit', function() {
         var val = $('input[name=import_type]:checked').val();
         $('.import-type').not('[data-type=' + val + ']').remove();
     });
@@ -56,9 +56,9 @@ $(document).ready(function() {
     }
 
 
-    $('input[name=import_type]').change(previewThrottled);
-    $('input[name=page_name]').keypress(previewThrottled);
-    $('select[name=heading_level]').change(previewThrottled);
-    $('input[name=top_page_name]').keypress(previewThrottled);
-    $('#main-form').submit(submitWait);
+    $('input[name=import_type]').on('change', previewThrottled);
+    $('input[name=page_name]').on('keypress', previewThrottled);
+    $('select[name=heading_level]').on('change', previewThrottled);
+    $('input[name=top_page_name]').on('keypress', previewThrottled);
+    $('#main-form').on('submit', submitWait);
 });

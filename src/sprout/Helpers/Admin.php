@@ -141,7 +141,7 @@ class Admin
         $widget_list_id = 'wl-' . Enc::id($field_name);
 
         echo '<script type="text/javascript">';
-        echo "$(document).ready(function() {\n";
+        echo "$(function() {\n";
         echo "    var list = new widget_list('", Enc::js($field_name), "');\n";
         foreach ($curr_widgets as $widget) {
             $inst = Widgets::instantiate($widget['type']);
@@ -163,7 +163,7 @@ class Admin
             echo "    list.add_widget(", json_encode($add_opts), ");\n";
         }
         echo "\n";
-        echo "    $('#{$widget_list_id}').bind('add-widget', function(e, widget_name, english_name) {\n";
+        echo "    $('#{$widget_list_id}').on('add-widget', function(e, widget_name, english_name) {\n";
         echo "        list.add_widget({ type: widget_name, label: english_name, settings: '', active: true });\n";
         echo "        return false;\n";
         echo "    });\n";
@@ -663,7 +663,7 @@ class Admin
 
         <script>
         function attribute_editor($div, data, idx) {
-            $div.find('select#custom-attribute').change(function() {
+            $div.find('select#custom-attribute').on('change', function() {
                 if ($(this).val() === '') {
                     $div.find('.value').html('<input type="hidden" name="multiedit_attrs[' + idx + '][value]" value="">');
                     return;
@@ -680,7 +680,7 @@ class Admin
                 }, 'json');
             });
             if (typeof(data) !== 'undefined') {
-                $div.find('.dropdown').change();
+                $div.find('.dropdown').trigger('change');
             }
         }
         </script>
