@@ -45,11 +45,11 @@ function get_lasttag() {
 }
 
 
-$(document).ready(function() {
+$(function() {
     var timeout;
 
     // Clicking on a suggestion link
-    $('p.tags-suggest a').click(function() {
+    $('p.tags-suggest a').on('click', function() {
         var val = $('#tags-text').val();
         var tag = $(this).text();
 
@@ -58,7 +58,7 @@ $(document).ready(function() {
         var curr = val.split(',');
 
         $.each(curr, function (i) {
-            curr[i] = $.trim(curr[i]);
+            curr[i] = String(curr[i]).trim();
             if (curr[i] == '') delete(curr[i]);
         });
 
@@ -81,13 +81,13 @@ $(document).ready(function() {
         if (val) val += ', ';
 
         $('#tags-text').val(val);
-        $('#tags-text').focus();
+        $('#tags-text').trigger('focus');
 
         return false;
     });
 
     // Typing of a key
-    $('#tags-text').keyup(function(event) {
+    $('#tags-text').on('keyup', function(event) {
         window.clearTimeout(timeout);
         suggestion_highlight();
 

@@ -35,20 +35,20 @@ function doSearch() {
             $('.file-selector-search-wrapper').removeClass("no-results");
         }
 
-        $('#file-selector-results tr').click(function() {
-            $(this).find('a').click();
+        $('#file-selector-results tr').on('click', function() {
+            $(this).find('a').trigger('click');
         });
 
-        $('#file-selector-results tr').hover(function() {
+        $('#file-selector-results tr').on('mouseenter', function() {
             var url = $(this).find('a').attr('data-preview-large');
             if (url) {
                 $('#file-selector-preview .preview-box').html('<img src="' + ROOT + url + '">');
             }
-        }, function() {
+        }).on('mouseleave', function() {
             $('#file-selector-preview .preview-box').html('');
         });
 
-        $('#file-selector-results .item').click(function() {
+        $('#file-selector-results .item').on('click', function() {
             $(document).trigger('file.selected', [ $(this).attr('data-id'), $(this).attr('data-filename') ]);
             $(document).trigger('close.facebox');
             return false;
@@ -64,13 +64,13 @@ function doSearch() {
         $('#file-selector-paginate').html(html);
 
 
-        $('#file-selector-prev').click(function() {
+        $('#file-selector-prev').on('click', function() {
             $('#file-selector-page').val(stats.curr_page - 1);
             doSearch();
             return false;
         });
 
-        $('#file-selector-next').click(function() {
+        $('#file-selector-next').on('click', function() {
             $('#file-selector-page').val(stats.curr_page + 1);
             doSearch();
             return false;
@@ -81,7 +81,7 @@ function doSearch() {
 }
 
 function init_fileselector_popup() {
-    $('#file-selector-search').submit(function() {
+    $('#file-selector-search').on('submit', function() {
         $('#file-selector-page').val(0);
         doSearch();
         return false;
@@ -117,10 +117,10 @@ function init_fileselector_popup() {
 
     $('#file-selector-result-wrap').hide();
 
-    $('#file-selector-upload select[name="category_id"]').change(function() {
+    $('#file-selector-upload select[name="category_id"]').on('change', function() {
         if ($(this).val() == '_new') {
             $("#file-selector-upload").addClass("new-category");
-            $('#file-selector-upload input[name="category_new"]').select();
+            $('#file-selector-upload input[name="category_new"]').trigger('select');
         }
-    }).change();
+    }).trigger('change');
 }

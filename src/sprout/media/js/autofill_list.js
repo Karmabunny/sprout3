@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
     $('.autofill-wrap').each(function() {
         var index = 0;
         var $self = $(this);
@@ -34,7 +34,7 @@ $(document).ready(function() {
             $list.find('p').each(function() {
                 if ($(this).find('span.autofill-actions').length == 0) {
                     $span = $(this).append(actions);
-                    $span.find('button.autofill-remove').click(function() {
+                    $span.find('button.autofill-remove').on('click', function() {
                         $p = $(this).parent().parent().remove();
                         emptyMessage();
                     });

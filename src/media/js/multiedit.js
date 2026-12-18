@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
     var id_idx = 0;
 
     $.fn.extend({
@@ -31,7 +31,7 @@ $(document).ready(function() {
                 // Put in the 'add' button
                 $multi_host.css('display', 'none');
                 $multi_host.before('<div class="multiedit-container"></div><button type="button" class="multiedit-add button button-regular icon-after icon-add">Add ' + an(options.item_name) + '</button>');
-                $multi_host.prev().click(multiedit_add);
+                $multi_host.prev().on('click', multiedit_add);
 
                 var $container = $multi_host.prev().prev();
                 var $add = $multi_host.prev();
@@ -49,7 +49,7 @@ $(document).ready(function() {
                     $div.addClass($multi_host.attr('class'));
                     $div.slideDown(200)
 
-                    $div.find('.multi-edit-remove-button').click(multiedit_remove);
+                    $div.find('.multi-edit-remove-button').on('click', multiedit_remove);
 
                     if (options.reorder) {
                         $div.find('.multi-edit-remove-button').before('<button type="button" class="widget-header-button multi-edit-reorder-button icon-before icon-open_with" title="Reorder"><span class="-vis-hidden">Reorder item</span></button>');
@@ -151,7 +151,7 @@ $(document).ready(function() {
                     // Automatically open the file dialogue when there's only a single file input
                     var $button = $div.find('button.popup-button');
                     if (e && !data && $button.length == 1) {
-                        if (!$div.find('select, button:not(.popup-button):not([type=hidden]), textarea, iframe').length) $button.click();
+                        if (!$div.find('select, button:not(.popup-button):not([type=hidden]), textarea, iframe').length) $button.trigger('click');
                     }
 
                     return false;

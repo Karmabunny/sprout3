@@ -1,7 +1,7 @@
-$(document).ready(function() {
+$(function() {
 
     // Submit button - disable on click
-    $('form').submit(function(){
+    $('form').on('submit', function(){
         $('input[type=submit]:not(.no-disable),button[type=submit]:not(.no-disable)', this).each(function() {
             $(this).attr('disabled', 'disabled');
         });
@@ -9,7 +9,7 @@ $(document).ready(function() {
 
     // Hack to copy name,value pair from <input|button type="submit"> into hidden input
     // This prevents loss of the name,value pair on form submit (due to the disable on click code above)
-    $('input[type=submit]:not(.no-disable),button[type=submit]:not(.no-disable)').click(function() {
+    $('input[type=submit]:not(.no-disable),button[type=submit]:not(.no-disable)').on('click', function() {
         if ($(this).attr('name')) {
             var $input = $('<input type="hidden">');
             $input.attr('name', $(this).attr('name'));
@@ -27,25 +27,25 @@ $(document).ready(function() {
 
     $('input[title]').each(function() {
         // on focus - make text empty if it is set to emptytext
-        $(this).focus(function() {
+        $(this).on('focus', function() {
             if ($(this).attr('value') == $(this).attr('title')) {
                 $(this).attr('value', '').removeClass('placeholder-text');
             }
         });
 
         // on blur - make text emptytext if it is empty
-        $(this).blur(function() {
+        $(this).on('blur', function() {
             if ($(this).attr('value') == '') {
                 $(this).attr('value', $(this).attr('title')).addClass('placeholder-text');
             }
         });
 
         // run the blur event
-        $(this).blur();
+        $(this).trigger('blur');
     });
 
     // on submit - make text empty if it is set to emptytext
-    $('input[title]').closest('form').submit(function() {
+    $('input[title]').closest('form').on('submit', function() {
         $(this).find('input[title]').each(function() {
             if ($(this).attr('value') == $(this).attr('title')) {
                 $(this).attr('value', '');
@@ -54,7 +54,7 @@ $(document).ready(function() {
     });
 
     // Refine bar
-    $(".refine-advanced-button").click(function(){
+    $(".refine-advanced-button").on('click', function(){
         $(this).siblings(".refine-list").toggleClass("refine-list-advanced-visible");
         $(this).toggleClass("icon-keyboard_arrow_up icon-keyboard_arrow_down");
     });
@@ -171,7 +171,7 @@ function initExpandos($container, button)
             $expander.addClass('expando-opener-link');
             $expander.parent().addClass('expando-opener-para');
 
-            $expander.click(function()
+            $expander.on('click', function()
             {
                 $div.toggle();
                 $div.toggleClass('expanded');
@@ -186,7 +186,7 @@ function initExpandos($container, button)
             $expander.addClass('expando-opener-heading');
             $expander.css('cursor', 'pointer');
 
-            $expander.click(function()
+            $expander.on('click', function()
             {
                 $div.toggle();
                 $div.toggleClass('expanded');
@@ -204,9 +204,9 @@ function initExpandos($container, button)
             $close.addClass('expando-closer-para');
             $close.find('a').addClass('expando-closer-link');
 
-            $close.click(function()
+            $close.on('click', function()
             {
-                $expander.click();
+                $expander.trigger('click');
             });
         }
     });

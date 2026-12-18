@@ -27,7 +27,7 @@ function initTabs() {
 
         }
 
-        $(this).click(function() {
+        $(this).on('click', function() {
             var id = $(this).parent().attr('aria-controls');
             $tabs.trigger('clickTab', id);
         });
@@ -60,7 +60,7 @@ function initTabs() {
             mmAAr  = 0,
             wDiff  = 0; // widths difference ratio
 
-        $th.mousemove(function(e){
+        $th.on('mousemove', function(e){
 
             blW    = $bl.outerWidth();
             blSW   = $bl[0].scrollWidth;
@@ -91,7 +91,7 @@ function initTabs() {
 
         });
 
-        $th.mouseout(function(e){
+        $th.on('mouseout', function(e){
 
             if(posX < 45) {
                 // Lock left
@@ -107,7 +107,7 @@ function initTabs() {
 
 }
 
-$(document).ready(function() {
+$(function() {
     initTabs();
 });
 
@@ -115,7 +115,7 @@ $(document).ready(function() {
 /**
 * Handling of "dirty" forms
 **/
-$(document).ready(function() {
+$(function() {
     var $form = $('#edit-form');
     var dirty = false;
 
@@ -167,7 +167,7 @@ $(document).ready(function() {
 * Misc
 * TODO: Organise and improve this
 **/
-$(document).ready(function() {
+$(function() {
 
     // Top button tabs
     function closePageEditTab(target, $origin){
@@ -192,7 +192,7 @@ $(document).ready(function() {
         }
     }
 
-    $(".page-edit-tab-button").click(function(){
+    $(".page-edit-tab-button").on('click', function(){
         var $this = $(this),
         target = $this.attr("data-target");
         if($this.hasClass("button-blue")){
@@ -206,7 +206,7 @@ $(document).ready(function() {
         }
     });
 
-    $(".page-edit-tab-close").click(function(){
+    $(".page-edit-tab-close").on('click', function(){
         var $this = $(this),
         target = $this.attr("data-target");
         closePageEditTab(target, $this);
@@ -248,7 +248,7 @@ $(document).ready(function() {
         $window.on("resize load", checkStickyRightSideBarWidth);
         checkStickyRightSideBarWidth();
 
-        $(".sidebar-collapse-button").click(function() {
+        $(".sidebar-collapse-button").on('click', function() {
             setTimeout(function(){
                 checkStickyRightSideBarWidth();
             }, 800);
@@ -265,7 +265,7 @@ $(document).ready(function() {
         // Open preview in new window
         $form.attr('action', $(this).attr('href'));
         $form.attr('target', '_blank');
-        $form.submit();
+        $form.trigger('submit');
 
         // Restore original form behaviour
         $form.find('[type=submit]').removeAttr('disabled');
@@ -281,7 +281,7 @@ $(document).ready(function() {
         var first_a = $(this).find('td:not(.actions) a:first');
         if (first_a.length == 0) return;
 
-        $(this).find('td:not(.actions,.selection)').click(function() {
+        $(this).find('td:not(.actions,.selection)').on('click', function() {
             first_a.triggerHandler('click');
 
             if (typeof(first_a.attr('href')) != 'undefined') {
@@ -295,7 +295,7 @@ $(document).ready(function() {
     // Sort headings
     $('.main-list thead th').each(function() {
         if ($(this).find('img.sort').length > 0) {
-            $(this).click(function() {
+            $(this).on('click', function() {
                 window.location = $(this).find('a').attr('href');
             }).css('cursor', 'pointer');
         }
@@ -352,7 +352,7 @@ $(document).ready(function() {
     });
 
     // Main list - select all/none
-    $('.main-list th.selection-all input[type="checkbox"]').change(function() {
+    $('.main-list th.selection-all input[type="checkbox"]').on('change', function() {
         var check = $(this).prop('checked');
         $(this).closest('table').find('td.selection input').each(function() {
             $(this).prop('checked', check);
@@ -364,7 +364,7 @@ $(document).ready(function() {
         });
     });
     // Main list - selected rows
-    $('.main-list td.selection input[type="checkbox"]').change(function(){
+    $('.main-list td.selection input[type="checkbox"]').on('change', function(){
         if($(this).is(":checked")) {
             $(this).closest("tr").addClass("row-selected");
         } else if($(this).not(":checked")) {
@@ -374,7 +374,7 @@ $(document).ready(function() {
     // Main list - shift select checkboxes
     var lastChecked = null;
     var $chkboxes = $('.main-list td.selection input[type="checkbox"]');
-    $chkboxes.click(function(e) {
+    $chkboxes.on('click', function(e) {
         if(!lastChecked) {
             lastChecked = this;
             return;
@@ -413,7 +413,7 @@ $(document).ready(function() {
         $('#main-content').css('position', 'relative').append('<div id="subheading-help"></div>');
         $('#subheading-help').hide();
 
-        $('img.subheading-help-icon').click(function() {
+        $('img.subheading-help-icon').on('click', function() {
             var top = $(this).parent().offset().top - $('#main-content').offset().top + 35;
             top += 'px';
 
@@ -428,17 +428,17 @@ $(document).ready(function() {
                 $('#subheading-help').html($(this).attr('alt') + '<p class="close"><small>Close popup</small></p>');
                 $('#subheading-help').show();
 
-                $('#subheading-help p.close').click(function() { $('#subheading-help').hide(); });
+                $('#subheading-help p.close').on('click', function() { $('#subheading-help').hide(); });
             }
         });
 
-        $('#main-tabs').bind('tabsselect', function(event, ui) {
+        $('#main-tabs').on('tabsselect', function(event, ui) {
             $('#subheading-help').hide();
         });
     }
 
     // On-the-fly category adding
-    $('#onthefly-catadd-button').click(function() {
+    $('#onthefly-catadd-button').on('click', function() {
         var $wrap = $(this).parents('.onthefly-catadd');
 
         var postdata = {
@@ -499,7 +499,7 @@ $(document).ready(function() {
 /**
 * The first H3 needs to have less margin up the top so it looks nice
 **/
-$(document).ready(function() {
+$(function() {
     $('#main-content h3:first').addClass('first-heading');
 });
 
@@ -507,7 +507,7 @@ $(document).ready(function() {
 /**
 * When the resolution is a bit wider, we move the tools into an anchored sidebar box
 **/
-$(document).ready(function() {
+$(function() {
     if (! $('#content .main').is('.do-action-box')) return;
 
     $('.action-bar').clone().insertAfter('#main-tags').removeClass('action-bar').addClass('action-box');
@@ -539,7 +539,7 @@ $(document).ready(function() {
             $('.action-box').hide();
         }
     }
-    $(window).resize(resize);
+    $(window).on('resize', resize);
     resize();
 
     var $hdr = $('.action-box');
@@ -566,7 +566,7 @@ $(document).ready(function() {
         }
     }
 
-    $(window).scroll(doFade);
+    $(window).on('scroll', doFade);
     doFade();
 });
 
@@ -585,12 +585,12 @@ function increase_category_count(cat_id) {
 /**
 * If there is a #edit-form, submit it on ctrl+s
 **/
-$(document).ready(function() {
+$(function() {
     if ($('#edit-form').length == 0) return;
 
-    $(document).bind('keypress', function(e) {
+    $(document).on('keypress', function(e) {
         if (e.ctrlKey && e.which == 115) {
-            $('#edit-form').submit();
+            $('#edit-form').trigger('submit');
             return false;
         }
     });
@@ -600,9 +600,9 @@ $(document).ready(function() {
 /**
 * If there is a lock in place, unlock it when the page is unloaded
 **/
-$(document).ready(function() {
+$(function() {
     if (typeof(currlock) !== 'undefined') {
-        $(window).bind('beforeunload', function() {
+        $(window).on('beforeunload', function() {
             $.ajax({
                 type: 'POST',
                 url: SITE + 'admin/ajax_unlock',
@@ -617,7 +617,7 @@ $(document).ready(function() {
 /**
 * Navigation bar js bits for the archive dropdown
 **/
-$(document).ready(function() {
+$(function() {
     var $dropdown = $('#navigation .category-archive');
     if ($dropdown.length == 0) return;
 
@@ -625,7 +625,7 @@ $(document).ready(function() {
     $dropdown = $('#navigation .category-archive');
 
     // On change, redirect to the same page but with a GET parameter
-    $dropdown.change(function() {
+    $dropdown.on('change', function() {
         var type = $('input[name=category_archive]').val();
 
         var url = window.location.href;
@@ -644,8 +644,8 @@ $(document).ready(function() {
 /**
  * Handle 'all categories' tickbox when setting per-record permissions
  */
-$(document).ready(function() {
-    $('#_prm_all').change(function() {
+$(function() {
+    $('#_prm_all').on('change', function() {
         var $other_boxes = $(this).closest('.field-element__input-set').find('input[name="_prm_categories[]"]');
         if ($(this).prop('checked')) {
             $other_boxes.prop('disabled', true);
@@ -655,5 +655,5 @@ $(document).ready(function() {
             $other_boxes.closest('div').removeClass('field-element--disabled');
         }
     });
-    $('#_prm_all').change();
+    $('#_prm_all').trigger('change');
 });

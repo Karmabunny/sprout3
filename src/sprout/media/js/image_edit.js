@@ -1,5 +1,5 @@
-$(document).ready(function() {
-    $('select[name=manipulate]').change(function() {
+$(function() {
+    $('select[name=manipulate]').on('change', function() {
         var transform = $(this).val() ? $(this).val() : 'none';
         $('#manipulate-preview').attr('src', SITE + 'admin/call/file/previewTransform/' + transform + '/' + $(this).data('src'));
     });
@@ -17,7 +17,7 @@ $(document).ready(function() {
     /** ratio of full-size image to shrunken (800px) image displayed on screen */
     var img_scale;
 
-    $('#focal-point-type-selector li').click(function() {
+    $('#focal-point-type-selector li').on('click', function() {
         current_focal_point = $(this).data('type');
         $('#focal-point-preview').hide();
         $('#focal-point-type-selector li').removeAttr('data-active');
@@ -39,7 +39,7 @@ $(document).ready(function() {
         var y = 0;
 
         if (positions_json) {
-            focal_points = $.parseJSON(positions_json);
+            focal_points = JSON.parse(positions_json);
         }
 
         if (focal_points[current_focal_point]) {
@@ -117,7 +117,7 @@ $(document).ready(function() {
 
     // Handle click to produce new focal point
     var $focal_point_dot = null;
-    $('#focal-point-setter').click(function(e) {
+    $('#focal-point-setter').on('click', function(e) {
         var offset = $(this).offset();
         var pos = {
             left: e.pageX - offset.left,

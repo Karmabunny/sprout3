@@ -54,7 +54,7 @@
 <button id="js-add-row" class="button button-regular icon-after icon-add" type="button">Add a custom head tag</button>
 
 <script>
-    $(document).ready(function() {
+    $(function() {
         const available_tags = JSON.parse($('#custom-tags-opts').html());
         const current_tags = JSON.parse($('#custom-tags-curr').html());
 
@@ -234,9 +234,9 @@
                 const tagIdx = $('.custom-tag-row').length;
                 const $row = $('#custom-tags').find('.custom-tag-row').last();
 
-                $row.find('select[name="custom_tags[' + tagIdx + '][tag_type]"]').val(tag.tag_type).change();
-                $row.find('select[name="custom_tags[' + tagIdx + '][tag]"]').val(tag.tag).change();
-                $row.find('select[name="custom_tags[' + tagIdx + '][attribute]"]').val(tag.attribute).change();
+                $row.find('select[name="custom_tags[' + tagIdx + '][tag_type]"]').val(tag.tag_type).trigger('change');
+                $row.find('select[name="custom_tags[' + tagIdx + '][tag]"]').val(tag.tag).trigger('change');
+                $row.find('select[name="custom_tags[' + tagIdx + '][attribute]"]').val(tag.attribute).trigger('change');
 
                 for (const field in tag.attr_values) {
                     $row.find('input[name="custom_tags[' + tagIdx + '][attr_values][' + field + ']"]').val(tag.attr_values[field]);

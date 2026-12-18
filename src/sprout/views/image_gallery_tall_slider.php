@@ -46,7 +46,7 @@ $unique = md5(microtime(true));
 </ul>
 
 <script>
-$(document).ready(function() {
+$(function() {
     var unique = '<?php echo Enc::js($unique); ?>';
 
     if(jQuery().magnificPopup) {

@@ -14,31 +14,31 @@ function approval_operator_status() {
     }
 }
 
-$(document).ready(function() {
+$(function() {
     // Approval operator field
-    $('select[name="status"]').change(approval_operator_status);
+    $('select[name="status"]').on('change', approval_operator_status);
     approval_operator_status();
 
     // Admin permissions
-    $('#edit-form input[name=admin_perm_specific]').change(function() {
+    $('#edit-form input[name=admin_perm_specific]').on('change', function() {
         if ($('input[name=admin_perm_specific]:checked').val() == '1') {
             $('.admin_perms input').removeAttr('disabled');
         } else {
             $('.admin_perms input').attr('disabled', 'disabled');
         }
-    }).change();
+    }).trigger('change');
 
     // User permissions
-    $('#edit-form input[name=user_perm_specific]').change(function() {
+    $('#edit-form input[name=user_perm_specific]').on('change', function() {
         if ($('input[name=user_perm_specific]:checked').val() == '1') {
             $('.user_perms input').removeAttr('disabled');
         } else {
             $('.user_perms input').attr('disabled', 'disabled');
         }
-    }).change();
+    }).trigger('change');
 
     // Entrance controller change - load new items using ajax
-    $('#edit-form select[name=controller_entrance]').change(function() {
+    $('#edit-form select[name=controller_entrance]').on('change', function() {
         if ($(this).val() == '') return;
 
         $.getJSON(SITE + 'admin_ajax/get_entrance_arguments/' + encodeURIComponent($(this).val()), function(data) {
@@ -58,7 +58,7 @@ $(document).ready(function() {
     });
 
     // Menu groups
-    $('select[name=parent_id]').change(function() {
+    $('select[name=parent_id]').on('change', function() {
         var parent_id = $(this).val();
 
         if ($(this).val() == '') {
@@ -81,14 +81,14 @@ $(document).ready(function() {
             var previous = $('select[name=menu_group]').val();
             $('select[name=menu_group]').html(html).val(previous);
         });
-    }).change();
+    }).trigger('change');
 
     // Widgets
-    $('.widget-list-new-widget').click(function() {
+    $('.widget-list-new-widget').on('click', function() {
         $widget_list_div = $(this).closest('.widget-list');
 
         // Close the giant popup by unticking an invisible checkbox. Crazy!
-        $widget_list_div.find('.giant-popup-checkbox').click();
+        $widget_list_div.find('.giant-popup-checkbox').trigger('click');
 
         // Add new widget to appropriate widget list
         $widget_list_div.trigger('add-widget', [$(this).attr('data-name'), $(this).text()])

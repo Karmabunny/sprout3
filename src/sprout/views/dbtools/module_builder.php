@@ -47,7 +47,7 @@ Fb::setData($data);
 
 
 <script type="text/javascript">
-$(document).ready(function() {
+$(function() {
     $('th span.s:has(ul)').css('margin-top', '10px');
     var change_handler = function() {
         var val = $('input[name=cname]').val();
@@ -64,11 +64,11 @@ $(document).ready(function() {
         $('input[name=snice]').val(snice);
         $('input[name=pnice]').val(pnice);
     };
-    $('input[name=cname]').keyup(change_handler);
-    $('input[name=cname]').change(change_handler);
-    $('input[name=cname]').blur(change_handler);
+    $('input[name=cname]').on('keyup', change_handler);
+    $('input[name=cname]').on('change', change_handler);
+    $('input[name=cname]').on('blur', change_handler);
 
-    $('#module-choice').change(function() {
+    $('#module-choice').on('change', function() {
         $('input[name="module_name"]').val($(this).val());
     });
 });

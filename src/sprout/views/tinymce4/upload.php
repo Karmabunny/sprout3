@@ -52,12 +52,12 @@ use Sprout\Helpers\Form;
 
 
 <script type="text/javascript">
-$(document).ready(function() {
+$(function() {
     $('#quick-upload').on("load", function() {
         var nfo = $('#quick-upload').contents().find('div').text();
         if (nfo == '') return;
 
-        nfo = $.parseJSON(nfo);
+        nfo = JSON.parse(nfo);
 
         if (typeof(nfo.error) != 'undefined') {
             alert(nfo.error);
@@ -77,7 +77,7 @@ $(document).ready(function() {
         <?php endif; ?>
     });
 
-    $('#mce-upload .emu-mce-upload').change(function() {
+    $('#mce-upload .emu-mce-upload').on('change', function() {
         if ($('input[name="name"]').val() == '') {
             var newname = $(this).val();
 
@@ -90,11 +90,11 @@ $(document).ready(function() {
         }
     });
 
-    $('#mce-upload select[name="category_id"]').change(function() {
+    $('#mce-upload select[name="category_id"]').on('change', function() {
         if ($(this).val() == '_new') {
             $(this).parent().html('<input name="category_new" class="emu-mce-input">');
             $('#mce-upload input[name="category_new"]').select();
         }
-    }).change();
+    }).trigger('change');
 });
 </script>

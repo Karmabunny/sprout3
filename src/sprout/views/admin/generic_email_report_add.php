@@ -79,14 +79,14 @@ echo $refine;
 
 
 <script>
-    $(document).ready(function() {
+    $(function() {
         var isChanged = false;
         $('.refine-bar').on('change', 'select,  input', function() {
             console.log('change');
             isChanged = true;
         });
 
-        $('form#report-form').submit(function(e) {
+        $('form#report-form').on('submit', function(e) {
             if (isChanged) {
                 return confirm('You have unsaved filter changes. Are you sure you want to continue?');
             }

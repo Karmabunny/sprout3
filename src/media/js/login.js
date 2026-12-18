@@ -1,13 +1,13 @@
 // Error animation
-$(document).ready(function(){
+$(function(){
     if($(".login-box-content .messages.all-type-error").length){
         $("html").addClass("login-box-error");
     }
 });
 
 // Error animation
-$(document).ready(function(){
-    $(".login-form").submit(function(){
+$(function(){
+    $(".login-form").on('submit', function(){
         $("html").addClass("login-box-loading");
         setTimeout(function(){
             $("html").addClass("login-box-loading-spinner");

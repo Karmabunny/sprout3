@@ -40,13 +40,13 @@ Form::setData($data ?? []);
             }
 
             $methodField.html(html);
-        }).change();
+        }).trigger('change');
 
         $srcField.on('change', function() {
             var src = $(this).val();
             $srcDataFields.hide();
             $srcDataFields.filter('[data-src="' + src + '"]').show();
-        }).change();
+        }).trigger('change');
 
         $('body').on('click', '.js--insert-db-col', function(e){
             console.log($(this));
@@ -55,7 +55,7 @@ Form::setData($data ?? []);
             var $textarea = $div.find('.ai_data_source[data-src="manual"] textarea');
             var text = $textarea.val();
             text += ' {{ ' + col + ' }}';
-            $textarea.val(text).focus();
+            $textarea.val(text).trigger('focus');
             return false;
         });
     }

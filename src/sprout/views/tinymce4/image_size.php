@@ -45,8 +45,8 @@ echo '</ul>';
 ?>
 
 <script>
-$(document).ready(function(){
-    $("a[data-src]").click(function(){
+$(function(){
+    $("a[data-src]").on('click', function(){
         TinyMCE4.setUrl($(this).attr("data-src"));
         TinyMCE4.setField("Image description", $(this).attr("data-alt"));
         TinyMCE4.setField("Dimensions", "");

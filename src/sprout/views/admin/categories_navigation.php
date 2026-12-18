@@ -100,8 +100,8 @@ $words[count($words)-1] = Inflector::singular($words[count($words)-1]);
     </form>
     <script type="text/javascript">
     $(function () {
-        $('.category-archive-selection select[name="category_type"]').change(function () {
-            $(this).closest('form').submit();
+        $('.category-archive-selection select[name="category_type"]').on('change', function () {
+            $(this).closest('form').trigger('submit');
         });
     });
     </script>

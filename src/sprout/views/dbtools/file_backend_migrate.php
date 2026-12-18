@@ -90,5 +90,5 @@ use Sprout\Helpers\Url;
         } else {
             $cat.hide();
         }
-    }).change();
+    }).trigger('change');
 </script>

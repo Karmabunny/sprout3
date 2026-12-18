@@ -107,7 +107,7 @@ class Notification
             $popup .= '</div>';
 
             $out .=  '<script type="text/javascript">';
-            $out .=  '$(document).ready(function() {';
+            $out .=  '$(function() {';
             $out .=  '  $.facebox("' . Enc::js($popup) . '");';
             $out .=  '})';
             $out .=  '</script>';

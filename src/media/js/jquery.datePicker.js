@@ -1,17 +1,17 @@
 /**
  * Copyright (c) 2008 Kelvin Luck (http://www.kelvinluck.com/)
- * Dual licensed under the MIT (http://www.opensource.org/licenses/mit-license.php) 
+ * Dual licensed under the MIT (http://www.opensource.org/licenses/mit-license.php)
  * and GPL (http://www.opensource.org/licenses/gpl-license.php) licenses.
  * .
  * $Id: jquery.datePicker.js 102 2010-09-13 14:00:54Z kelvin.luck $
  **/
 
 (function($){
-    
+
 	$.fn.extend({
 /**
  * Render a calendar table into any matched elements.
- * 
+ *
  * @param Object s (optional) Customize your calendars.
  * @option Number month The month to render (NOTE that months are zero based). Default is today's month.
  * @option Number year The year to render. Default is today's year.
@@ -31,7 +31,7 @@
  * {
  * if ($td.is('.current-month') && thisDate.getDay() == 4) {
  *		var d = thisDate.getDate();
- *		$td.bind(
+ *		$td.on(
  *			'click',
  *			function()
  *			{
@@ -43,7 +43,7 @@
  *	}
  * }
  * $('#calendar-me').renderCalendar({month:0, year:2007, renderCallback:testCallback});
- * 
+ *
  * @desc Renders a calendar displaying January 2007 into the element with an id of calendar-me. Every Thursday in the current month has a class of "thursday" applied to it, is clickable and shows an alert when clicked. Every Friday on the calendar has the number inside replaced with text.
  **/
 		renderCalendar  :   function(s)
@@ -54,7 +54,7 @@
 			};
 
 			s = $.extend({}, $.fn.datePicker.defaults, s);
-			
+
 			if (s.showHeader != $.dpConst.SHOW_HEADER_NONE) {
 				var headRow = $(dc('tr'));
 				for (var i=Date.firstDayOfWeek; i<Date.firstDayOfWeek+7; i++) {
@@ -65,7 +65,7 @@
 					);
 				}
 			};
-			
+
 			var calendarTable = $(dc('table'))
 									.attr(
 										{
@@ -74,7 +74,7 @@
 									)
 									.addClass('jCalendar')
 									.append(
-										(s.showHeader != $.dpConst.SHOW_HEADER_NONE ? 
+										(s.showHeader != $.dpConst.SHOW_HEADER_NONE ?
 											$(dc('thead'))
 												.append(headRow)
 											:
@@ -82,21 +82,21 @@
 										)
 									);
 			var tbody = $(dc('tbody'));
-			
+
 			var today = (new Date()).zeroTime();
 			today.setHours(12);
-			
+
 			var month = s.month == undefined ? today.getMonth() : s.month;
 			var year = s.year || today.getFullYear();
-			
+
 			var currentDate = (new Date(year, month, 1, 12, 0, 0));
-			
-			
+
+
 			var firstDayOffset = Date.firstDayOfWeek - currentDate.getDay() + 1;
 			if (firstDayOffset > 1) firstDayOffset -= 7;
 			var weeksToDraw = Math.ceil(( (-1*firstDayOffset+1) + currentDate.getDaysInMonth() ) /7);
 			currentDate.addDays(firstDayOffset-1);
-			
+
 			var doHover = function(firstDayInBounds)
 			{
 				return function()
@@ -147,7 +147,7 @@
 				tbody.append(r);
 			}
 			calendarTable.append(tbody);
-			
+
 			return this.each(
 				function()
 				{
@@ -162,7 +162,7 @@
  *
  * dateSelected(event, date, $td, status)
  * Triggered when a date is selected. event is a reference to the event, date is the Date selected, $td is a jquery object wrapped around the TD that was clicked on and status is whether the date was selected (true) or deselected (false)
- * 
+ *
  * dpClosed(event, selected)
  * Triggered when the date picker is closed. event is a reference to the event and selected is an Array containing Date objects.
  *
@@ -207,39 +207,39 @@
  * @desc See the projects homepage for many more complex examples...
  **/
 		datePicker : function(s)
-		{			
+		{
 			if (!$.event._dpCache) $.event._dpCache = [];
-			
+
 			// initialise the date picker controller with the relevant settings...
 			s = $.extend({}, $.fn.datePicker.defaults, s);
-			
+
 			return this.each(
 				function()
 				{
 					var $this = $(this);
 					var alreadyExists = true;
-					
+
 					if (!this._dpId) {
 						this._dpId = ($.guid ? $.guid++ : $.event.guid++);
 						$.event._dpCache[this._dpId] = new DatePicker(this);
 						alreadyExists = false;
 					}
-					
+
 					if (s.inline) {
 						s.createButton = false;
 						s.displayClose = false;
 						s.closeOnSelect = false;
 						$this.empty();
 					}
-					
+
 					var controller = $.event._dpCache[this._dpId];
-					
+
 					controller.init(s);
-					
+
 					if (!alreadyExists && s.createButton) {
 						// create it!
 						controller.button = $('<a href="#" class="dp-choose-date" title="' + $.dpText.TEXT_CHOOSE_DATE + '">' + $.dpText.TEXT_CHOOSE_DATE + '</a>')
-								.bind(
+								.on(
 									'click',
 									function()
 									{
@@ -250,16 +250,16 @@
 								);
 						$this.after(controller.button);
 					}
-					
+
 					if (!alreadyExists && $this.is(':text')) {
 						$this
-							.bind(
+							.on(
 								'dateSelected',
 								function(e, selectedDate, $td)
 								{
 									this.value = selectedDate.asString();
 								}
-							).bind(
+							).on(
 								'change',
 								function()
 								{
@@ -274,7 +274,7 @@
 								}
 							);
 						if (s.clickInput) {
-							$this.bind(
+							$this.on(
 								'click',
 								function()
 								{
@@ -289,9 +289,9 @@
 							controller.setSelected(d, true, true);
 						}
 					}
-					
+
 					$this.addClass('dp-applied');
-					
+
 				}
 			)
 		},
@@ -494,13 +494,13 @@
  *
  * @example $('.date-pick')
  *		.datePicker()
- *		.bind(
+ *		.on(
  *			'focus',
  *			function()
  *			{
  *				$(this).dpDisplay();
  *			}
- *		).bind(
+ *		).on(
  *			'blur',
  *			function()
  *			{
@@ -531,7 +531,7 @@
 			// TODO - implement this?
 		}
 	});
-	
+
 	// private internal function to cut down on the amount of code needed where we forward
 	// dp* methods on the jQuery object on to the relevant DatePicker controllers...
 	var _w = function(f, a1, a2, a3, a4)
@@ -546,11 +546,11 @@
 			}
 		);
 	};
-	
+
 	function DatePicker(ele)
 	{
 		this.ele = ele;
-		
+
 		// initial values...
 		this.displayedMonth		=	null;
 		this.displayedYear		=	null;
@@ -577,7 +577,7 @@
 	};
 	$.extend(
 		DatePicker.prototype,
-		{	
+		{
 			init : function(s)
 			{
 				this.setStartDate(s.startDate);
@@ -658,7 +658,7 @@
 				s.setDate(1);
 				var e = new Date(this.endDate.getTime());
 				e.setDate(1);
-				
+
 				var t;
 				if ((!m && !y) || (isNaN(m) && isNaN(y))) {
 					// no month or year passed - default to current month
@@ -732,12 +732,12 @@
 							{
 								$td.parent()[v ? 'addClass' : 'removeClass']('selectedWeek');
 							}
-							$td[v ? 'addClass' : 'removeClass']('selected'); 
+							$td[v ? 'addClass' : 'removeClass']('selected');
 						}
 					}
 				);
 				$('td', this.context).not('.selected')[this.selectMultiple &&  this.numSelected == this.numSelectable ? 'addClass' : 'removeClass']('unselectable');
-				
+
 				if (dispatchEvents)
 				{
 					var s = this.isSelected(d);
@@ -770,17 +770,17 @@
 			display : function(eleAlignTo)
 			{
 				if ($(this.ele).is('.dp-disabled')) return;
-				
+
 				eleAlignTo = eleAlignTo || this.ele;
 				var c = this;
 				var $ele = $(eleAlignTo);
 				var eleOffset = $ele.offset();
-				
+
 				var $createIn;
 				var attrs;
 				var attrsCalendarHolder;
 				var cssRules;
-				
+
 				if (c.inline) {
 					$createIn = $(this.ele);
 					attrs = {
@@ -801,18 +801,18 @@
 						'top'	:	eleOffset.top + c.verticalOffset,
 						'left'	:	eleOffset.left + c.horizontalOffset
 					};
-					
+
 					// If the browser window isn't wide enough, run right instead of left.
 					// 171 is the width of the calendar DIV
 					if (eleOffset.left + c.horizontalOffset + c.widthPixels > $(window).width()) {
 						cssRules.left -= c.widthPixels;
 					}
-					
+
 					var _checkMouse = function(e)
 					{
 						var el = e.target;
 						var cal = $('#dp-popup')[0];
-						
+
 						while (true){
 							if (el == cal) {
 								return true;
@@ -825,10 +825,10 @@
 						}
 					};
 					this._checkMouse = _checkMouse;
-					
+
 					c._closeCalendar(true);
-					$(document).bind(
-						'keydown.datepicker', 
+					$(document).on(
+						'keydown.datepicker',
 						function(event)
 						{
 							if (event.keyCode == 27) {
@@ -837,7 +837,7 @@
 						}
 					);
 				}
-				
+
 				if (!c.rememberViewedMonth)
 				{
 					var selectedDate = this.getSelected()[0];
@@ -846,7 +846,7 @@
 						this.setDisplayedMonth(selectedDate.getMonth(), selectedDate.getFullYear(), false);
 					}
 				}
-				
+
 				$createIn
 					.append(
 						$('<div></div>')
@@ -858,7 +858,7 @@
 								$('<div class="dp-nav-prev"></div>')
 									.append(
 										$('<a class="dp-nav-prev-year" href="#" title="' + $.dpText.TEXT_PREV_YEAR + '">&lt;&lt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -866,7 +866,7 @@
 												}
 											),
 										$('<a class="dp-nav-prev-month" href="#" title="' + $.dpText.TEXT_PREV_MONTH + '">&lt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -877,7 +877,7 @@
 								$('<div class="dp-nav-next"></div>')
 									.append(
 										$('<a class="dp-nav-next-year" href="#" title="' + $.dpText.TEXT_NEXT_YEAR + '">&gt;&gt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -885,7 +885,7 @@
 												}
 											),
 										$('<a class="dp-nav-next-month" href="#" title="' + $.dpText.TEXT_NEXT_MONTH + '">&gt;</a>')
-											.bind(
+											.on(
 												'click',
 												function()
 												{
@@ -897,16 +897,16 @@
 							)
 							.bgIframe()
 						);
-					
+
 				var $pop = this.inline ? $('.dp-popup', this.context) : $('#dp-popup');
-				
+
 				if (this.showYearNavigation == false) {
 					$('.dp-nav-prev-year, .dp-nav-next-year', c.context).css('display', 'none');
 				}
 				if (this.displayClose) {
 					$pop.append(
 						$('<a href="#" id="dp-close">' + $.dpText.TEXT_CLOSE + '</a>')
-							.bind(
+							.on(
 								'click',
 								function()
 								{
@@ -919,7 +919,7 @@
 				c._renderCalendar();
 
 				$(this.ele).trigger('dpDisplayed', $pop);
-				
+
 				if (!c.inline) {
 					if (this.verticalPosition == $.dpConst.POS_BOTTOM) {
 						$pop.css('top', eleOffset.top + $ele.height() - $pop.height() + c.verticalOffset);
@@ -928,9 +928,9 @@
 						$pop.css('left', eleOffset.left + $ele.width() - $pop.width() + c.horizontalOffset);
 					}
 //					$('.selectee', this.context).focus();
-					$(document).bind('mousedown.datepicker', this._checkMouse);
+					$(document).on('mousedown.datepicker', this._checkMouse);
 				}
-				
+
 			},
 			setRenderCallback : function(a)
 			{
@@ -943,10 +943,10 @@
 			cellRender : function ($td, thisDate, month, year) {
 				var c = this.dpController;
 				var d = new Date(thisDate.getTime());
-				
+
 				// add our click handlers to deal with it when the days are clicked...
-				
-				$td.bind(
+
+				$td.on(
 					'click',
 					function()
 					{
@@ -962,7 +962,7 @@
 										function()
 										{
 											if (found) {
-												$(this).focus();
+												$(this).trigger('focus');
 												return false;
 											}
 											if (this == ele) {
@@ -987,7 +987,7 @@
 				} else  if (c.selectMultiple && c.numSelected == c.numSelectable) {
 					$td.addClass('unselectable');
 				}
-				
+
 			},
 			_applyRenderCallbacks : function()
 			{
@@ -1005,7 +1005,7 @@
 			},
 			// ele is the clicked button - only proceed if it doesn't have the class disabled...
 			// m and y are -1, 0 or 1 depending which direction we want to go in...
-			_displayNewMonth : function(ele, m, y) 
+			_displayNewMonth : function(ele, m, y)
 			{
 				if (!$(ele).is('.disabled')) {
 					this.setDisplayedMonth(this.displayedMonth + m, this.displayedYear + y, true);
@@ -1022,12 +1022,12 @@
 			{
 				// set the title...
 				$('h2', this.context).html((new Date(this.displayedYear, this.displayedMonth, 1)).asString($.dpText.HEADER_FORMAT));
-				
+
 				// render the calendar...
 				$('.dp-calendar', this.context).renderCalendar(
 					$.extend(
 						{},
-						this.settings, 
+						this.settings,
 						{
 							month			: this.displayedMonth,
 							year			: this.displayedYear,
@@ -1036,7 +1036,7 @@
 							hoverClass		: this.hoverClass
 						})
 				);
-				
+
 				// update the status of the control buttons and disable dates before startDate or after endDate...
 				// TODO: When should the year buttons be disabled? When you can't go forward a whole year from where you are or is that annoying?
 				if (this.displayedYear == this.startDate.getFullYear() && this.displayedMonth == this.startDate.getMonth()) {
@@ -1134,10 +1134,10 @@
 			{
 				if (!ele || ele == this.ele)
 				{
-					$(document).unbind('mousedown.datepicker');
-					$(document).unbind('keydown.datepicker');
+					$(document).off('mousedown.datepicker');
+					$(document).off('keydown.datepicker');
 					this._clearCalendar();
-					$('#dp-popup a').unbind();
+					$('#dp-popup a').off();
 					$('#dp-popup').empty().remove();
 					if (!programatic) {
 						$(this.ele).trigger('dpClosed', [this.getSelected()]);
@@ -1149,12 +1149,12 @@
 			_clearCalendar : function()
 			{
 				// TODO.
-				$('.dp-calendar td', this.context).unbind();
+				$('.dp-calendar td', this.context).off();
 				$('.dp-calendar', this.context).empty();
 			}
 		}
 	);
-	
+
 	// static constants
 	$.dpConst = {
 		SHOW_HEADER_NONE	:	0,
@@ -1210,7 +1210,7 @@
 		if (ele._dpId) return $.event._dpCache[ele._dpId];
 		return false;
 	};
-	
+
 	// make it so that no error is thrown if bgIframe plugin isn't included (allows you to use conditional
 	// comments to only include bgIframe where it is needed in IE without breaking this plugin).
 	if ($.fn.bgIframe == undefined) {
@@ -1220,14 +1220,14 @@
 
 	// clean-up
 	$(window)
-		.bind('unload', function() {
+		.on('unload', function() {
 			var els = $.event._dpCache || [];
 			for (var i in els) {
 				$(els[i].ele)._dpDestroy();
 			}
 		});
-		
-	
+
+
 })(jQuery);
 
 
@@ -1246,38 +1246,38 @@ function fb_datepicker($elem) {
 	$elem.each(function() {
 		var $e = $(this);
 		if ($e.data('done')) return true;
-		
+
 		var $lnk = $e.find('.lnk');
 		var $wd = $e.find('.wd');
 		var $wm = $e.find('.wm');
 		var $wy = $e.find('.wy');
 		var $hid = $e.find('.hid');
-		
+
 		var min = $e.attr('data-min');
 		var max = $e.attr('data-max');
-		
+
 		// Create date picker
 		$lnk.datePicker({createButton:false, startDate:min, endDate:max});
-		
+
 		// Bind clicks on the calendar
-		$lnk.bind('click', function() {
+		$lnk.on('click', function() {
 			$(this).dpDisplay();
 			return false;
 		});
-		
+
 		// Changes to the datepicker -> text fields and hidden field
-		$lnk.bind('dateSelected', function(e, selectedDate, $td, state) {
+		$lnk.on('dateSelected', function(e, selectedDate, $td, state) {
 			if (! selectedDate) return;
 			$wd.val(selectedDate.getDate());
 			$wm.val(selectedDate.getMonth() + 1);
 			$wy.val(selectedDate.getFullYear());
 			$hid.val(selectedDate.asString('yyyy-mm-dd')).trigger('change');
 		});
-		
+
 		// Changes to the text fields -> date picker and hidden field
-		$e.find('.wd, .wm, .wy').bind('change', function(e) {
+		$e.find('.wd, .wm, .wy').on('change', function(e) {
 			var d = new Date($wy.val(), $wm.val() - 1, $wd.val());
-			
+
 			if (!d || isNaN(d)) {
 				$hid.val('').trigger('change');
 				$lnk.dpSetSelected(new Date());
@@ -1286,7 +1286,7 @@ function fb_datepicker($elem) {
 				$lnk.dpSetSelected(d);
 			}
 		});
-		
+
 		// Set value on-load
 		if ($hid.val()) {
 			var d = Date.fromString($hid.val(), 'yyyy-mm-dd');
@@ -1294,7 +1294,7 @@ function fb_datepicker($elem) {
 				$lnk.dpSetSelected(d);
 			}
 		}
-		
+
 		$e.data('done', true);
 	});
 }
@@ -1316,40 +1316,40 @@ function fb_datetimepicker($elem) {
 		var $e = $(this);
 		if ($e.data('done')) return true;
 		var tm = false;
-		
+
 		var min = $e.attr('data-min');
 		var max = $e.attr('data-max');
-		
+
 		$e.find('.lnk').datePicker({createButton:false, startDate:min, endDate:max});
 		$e.find('.tm').timepicker({timeFormat:'h:mm p'});
-		
-		$e.find('.lnk').bind('click', function() {
+
+		$e.find('.lnk').on('click', function() {
 			$(this).dpDisplay();
 			return false;
 		});
-		
-		$e.find('.lnk').bind('dateSelected', function(e, selectedDate, $td, state) {
+
+		$e.find('.lnk').on('dateSelected', function(e, selectedDate, $td, state) {
 			if (! selectedDate) return;
 			$e.find('.wd').val(selectedDate.getDate());
 			$e.find('.wm').val(selectedDate.getMonth() + 1);
 			$e.find('.wy').val(selectedDate.getFullYear()).trigger('change');
 		});
-		
-		$e.find('.tm').bind('time-change', function(e, d) {
+
+		$e.find('.tm').on('time-change', function(e, d) {
 			tm = d;
 			$e.find('.wy').trigger('change');
 		});
-		
-		$e.find('.wd, .wm, .wy').bind('change', function(e) {
+
+		$e.find('.wd, .wm, .wy').on('change', function(e) {
 			var d = $e.find('.wd').val() + '/' + $e.find('.wm').val() + '/' + $e.find('.wy').val();
 			if (tm != false) {
 				d += tm.asString(' hh:min:ss');
 			} else {
 				d += ' 00:00:00';
 			}
-			
+
 			d = Date.fromString(d, 'd/m/y hh:min:ss');
-			
+
 			if (!d) {
 				$e.find('.hid').val('').trigger('change');
 				$e.find('.lnk').dpSetSelected(new Date());
@@ -1358,7 +1358,7 @@ function fb_datetimepicker($elem) {
 				$e.find('.lnk').dpSetSelected(d);
 			}
 		});
-		
+
 		if ($e.find('.hid').val()) {
 			var d = Date.fromString($e.find('.hid').val(), 'yyyy-mm-dd hh:min:ss');
 			if (d) {
@@ -1368,7 +1368,7 @@ function fb_datetimepicker($elem) {
 				$e.find('.tm').val($.fn.timepicker.formatTime('h:mm p', d)).trigger('change.timepicker');
 			}
 		}
-		
+
 		$e.data('done', true);
 	});
 }

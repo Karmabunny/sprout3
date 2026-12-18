@@ -130,8 +130,8 @@
     Base.prototype._bindClickEvents = function() {
       var el;
       el = this._getTipElement();
-      el.delegate('.tour-close', 'click', this.onClickClose);
-      return el.delegate('.tour-next', 'click', this.onClickNext);
+      el.on('click', '.tour-close', this.onClickClose);
+      return el.on('click', '.tour-next', this.onClickNext);
     };
 
     Base.prototype._setTarget = function(target, step) {
@@ -887,9 +887,9 @@
         model: this.model
       }, this.options.tipOptions);
       this.view = new Tourist.Tip[this.options.tipClass](tipOptions);
-      this.view.bind('click:close', _.bind(this.stop, this, true));
-      this.view.bind('click:next', this.next);
-      this.model.bind('change:current_step', this.onChangeCurrentStep);
+      this.view.on('click:close', _.bind(this.stop, this, true));
+      this.view.on('click:next', this.next);
+      this.model.on('change:current_step', this.onChangeCurrentStep);
     }
 
     /*

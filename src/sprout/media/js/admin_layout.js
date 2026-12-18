@@ -1,7 +1,7 @@
 /**
 * Sidebar collapse, with sessionStorage persistance
 **/
-$(document).ready(function() {
+$(function() {
     var $html = $('html');
 
     // Handle a click on the toggle button
@@ -15,7 +15,7 @@ $(document).ready(function() {
             sessionStorage.setItem('sidebar-collapse', "Y");
         }
     }
-    $(".sidebar-collapse-button").click(toggleSidebar);
+    $(".sidebar-collapse-button").on('click', toggleSidebar);
 
     // Initial page load
     if (sessionStorage.getItem('sidebar-collapse') === "Y") {
@@ -25,7 +25,7 @@ $(document).ready(function() {
 
 
 /* Top bar dropdowns */
-$(document).ready(function () {
+$(function () {
     var $topBarNav = $('#top-bar-nav');
 
     // Checks if click is out of bounds of top bar nav, and will close dropdown
@@ -37,7 +37,7 @@ $(document).ready(function () {
     }
 
     // Top bar nav button click opens or closes dropdown
-    $('.top-bar-nav-button').click(function(e) {
+    $('.top-bar-nav-button').on('click', function(e) {
         $parentItem = $(this).closest(".top-bar-nav-item");
         var itemActive = false;
         if($parentItem.hasClass("top-bar-nav-item-active")){
@@ -63,12 +63,12 @@ function heartbeat() {
     window.setTimeout(heartbeat, 60 * 1000);        // once a minute
 }
 
-$(document).ready(function () {
+$(function () {
     // Heartbeat
     window.setTimeout(heartbeat, 60 * 1000);        // once a minute
 
     // Footer popups
-    $('.footer-js-pop').click(function() {
+    $('.footer-js-pop').on('click', function() {
         show_ajax_popup($(this).text(), $(this).attr('href'));
         return false;
     });
@@ -85,11 +85,11 @@ function close_foldout(event) {
         $('#foldout-box').remove();
     });
 
-    $(window).unbind('click', close_foldout);
+    $(window).off('click', close_foldout);
 }
 
 function click_hide() {
-    $(window).bind('click', close_foldout);
+    $(window).on('click', close_foldout);
 }
 
 // Shows the foldout box
@@ -111,9 +111,9 @@ function show_foldout(content, anchor) {
     $('#foldout-box').css('top', pos.top + $(anchor).height() + 2);
     $('#foldout-box').css('left', pos.left);
 
-    $('#foldout-box a').bind('click', close_foldout);
+    $('#foldout-box a').on('click', close_foldout);
 
-    $('#foldout-box').click(function(event) {
+    $('#foldout-box').on('click', function(event) {
         event.stopPropagation();
     });
 
@@ -128,7 +128,7 @@ function show_ajax_foldout(title, url) {
 }
 
 // Navigation
-$(document).ready(function(){
+$(function(){
 
     // Sub nav matchHeight
     if($(".giant-popup-item").length){
@@ -136,7 +136,7 @@ $(document).ready(function(){
     }
 
     // On states when opening sub nav
-    $('.has-sub-nav input[type="checkbox"]').change(function(){
+    $('.has-sub-nav input[type="checkbox"]').on('change', function(){
         if($(this).attr("checked")){
             $(".depth-1.on").removeClass("on").addClass("on-hidden");
         } else if(!$(this).attr("checked")){
@@ -145,7 +145,7 @@ $(document).ready(function(){
     });
 
     // If clicking out of bounds, sub nav
-    $(".giant-popup-wrapper").click(function(e){
+    $(".giant-popup-wrapper").on('click', function(e){
         if(!$(e.target).is(".giant-popup-content") && !$(e.target).parents(".giant-popup-content").length && !$(e.target).is(".giant-popup-close-button")) {
             $(this).closest(".giant-popup-outer").siblings(".giant-popup-checkbox").attr("checked", false);
         }
@@ -153,7 +153,7 @@ $(document).ready(function(){
 });
 
 /* Subsite selector */
-$(document).ready(function(){
+$(function(){
     $('#subsite-selector').on('change', function(){
         this.form.submit();
     });
@@ -162,7 +162,7 @@ $(document).ready(function(){
 /**
 * Hook up tree list expandos, and the settings menus
 **/
-$(document).ready(function () {
+$(function () {
     var $sidebar = $('.sidebar-box-content');
 
     // Checks if click is out of bounds of top bar nav, and will close dropdown
@@ -174,7 +174,7 @@ $(document).ready(function () {
     }
 
     // Settings button click
-    $('.tree-list-settings-button').click(function(e) {
+    $('.tree-list-settings-button').on('click', function(e) {
         $closestNode = $(this).closest(".node");
         var nodeActive = false;
         if($closestNode.hasClass("settings-visible")){
@@ -208,14 +208,14 @@ $(document).ready(function () {
     });
 
     // Expand buttons
-    $(".tree-list-expand-button").click(function(){
+    $(".tree-list-expand-button").on('click', function(){
         $(this).parent().next().slideToggle(300, function(){
             $(this).css("overflow", "visible");
         });
         $(this).closest(".node").toggleClass("collapsed");
     });
 
-    $('.tree-list-settings-dropdown-list-item.popup a').click(function() {
+    $('.tree-list-settings-dropdown-list-item.popup a').on('click', function() {
         $.facebox({'ajax':this.href});
         return false;
     });
@@ -233,7 +233,7 @@ $(document).ready(function () {
 * Only wraps below the breakpoint, so the desktop DOM is left as built and any
 * script that walks a table's parent is unaffected.
 **/
-$(document).ready(function() {
+$(function() {
     var QUERY = '(max-width: 900px)';
     var WRAPPER_CLASS = 'table-scroll-wrapper';
 

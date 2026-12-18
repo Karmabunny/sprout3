@@ -10,8 +10,8 @@ function init_dragdrop(options) {
     var $upload_fields = $scope.find('.file-upload__input');
 
     // 'Save all' button
-    $scope.find('.file-upload__uploads .save_all button').click(function() {
-        $(this).closest('.file-upload__uploads').find('.file-upload__item button[type="submit"]').click();
+    $scope.find('.file-upload__uploads .save_all button').on('click', function() {
+        $(this).closest('.file-upload__uploads').find('.file-upload__item button[type="submit"]').trigger('click');
         $(this).closest('.save_all').hide();
         return false;
     });
@@ -64,7 +64,7 @@ function init_dragdrop(options) {
         dropbox.addEventListener("dragleave", dragleave, false);
     }
 
-    $dropbox.click(function (e) {
+    $dropbox.on('click', function (e) {
         if(!$(e.target).is(".file-upload__item") && !$(e.target).parents(".file-upload__item").length) {
             $upload_fields.trigger('click');
         }
@@ -82,7 +82,7 @@ function init_dragdrop(options) {
 
             $(this).children().first().before($button);
 
-            $button.click(function() {
+            $button.on('click', function() {
                 let $wrapper = $(this).closest('.fb-chunked-upload');
                 let code = $(this).closest('.file-upload__item').data('code');
                 let file = $(this).data('file');
@@ -228,7 +228,7 @@ function init_dragdrop(options) {
             + '</div>'
         );
 
-        $elem.find('.file-upload__item__remove').click(function() {
+        $elem.find('.file-upload__item__remove').on('click', function() {
             remove_file_ref($elem);
         });
 
@@ -297,7 +297,7 @@ function init_dragdrop(options) {
                 var response;
 
                 try {
-                    response = $.parseJSON(xhr.responseText);
+                    response = JSON.parse(xhr.responseText);
                 } catch (e) {
                     response = null;
                 }
@@ -359,7 +359,7 @@ function init_dragdrop(options) {
             var response;
 
             try {
-                response = $.parseJSON(xhr.responseText);
+                response = JSON.parse(xhr.responseText);
             } catch (e) {
                 response = null;
             }
@@ -390,7 +390,7 @@ function init_dragdrop(options) {
                 var response;
 
                 try {
-                    response = $.parseJSON(xhr.responseText);
+                    response = JSON.parse(xhr.responseText);
                 } catch (e) {
                     response = { message: xhr.status + ': ' + xhr.statusText };
                 }
@@ -521,8 +521,8 @@ function init_dragdrop(options) {
 
             upload.$elem.attr('data-code', code);
 
-            upload.$elem.find('form').submit(form_submit_handler);
-            upload.$elem.find('.file-upload__item__remove').click(cancel_click_handler);
+            upload.$elem.find('form').on('submit', form_submit_handler);
+            upload.$elem.find('.file-upload__item__remove').on('click', cancel_click_handler);
 
             if (typeof Fb !== 'undefined') {
                 Fb.initAll(upload.$elem);

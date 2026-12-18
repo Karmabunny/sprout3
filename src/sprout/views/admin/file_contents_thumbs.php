@@ -81,7 +81,7 @@ $category_ctlr = $controller_name . '_category';
 
     <script type="text/javascript">
 
-    $(document).ready(function(){
+    $(function(){
         $(".file-thumbs .thumb").matchHeight();
     });
 

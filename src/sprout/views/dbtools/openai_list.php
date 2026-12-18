@@ -21,7 +21,7 @@ use Sprout\Helpers\Enc;
 </p>
 
 <script type="text/javascript">
-$('#select-all-none').click(function(){
+$('#select-all-none').on('click', function(){
     var all_checked = true;
     $("input[name*='items[']").each(function() {
         if (!$(this).prop('checked')) all_checked = false;

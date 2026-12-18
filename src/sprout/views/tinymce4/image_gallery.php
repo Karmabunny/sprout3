@@ -189,21 +189,21 @@ $thumb_opts = [
 
 <script>
 
-$(document).ready(function() {
+$(function() {
     // Category thumb match height
     if (jQuery().matchHeight) {
         $(".gallery-wrap > a").matchHeight();
     }
 
     // Category thumb click event
-    $('a.js-gallery-cat').click(function() {
+    $('a.js-gallery-cat').on('click', function() {
         $('a.js-gallery-cat').removeClass('active');
         $(this).addClass('active');
         saveChanges();
     });
 
     // Save changes click event
-    $('.js-gallery-save').click(function() {
+    $('.js-gallery-save').on('click', function() {
         saveChanges();
     });
 
@@ -221,7 +221,7 @@ $(document).ready(function() {
         }
     });
 
-    $('.js-gallery-type').change();
+    $('.js-gallery-type').trigger('change');
 });
 
 function saveChanges() {

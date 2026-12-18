@@ -246,7 +246,7 @@ var TinyMCE4 = {
 };
 
 
-$(document).ready(function() {
+$(function() {
     // Bind a custom event handler to insert content into the rte
     $('.tinymce4-editor').on('richtext_insert', function(event, html) {
         tinymce.get($(this).attr('id')).insertContent(html);

@@ -27,7 +27,7 @@ use Sprout\Helpers\Form;
 </style>
 
 <script>
-$(document).ready(function() {
+$(function() {
     $('.js--test-connection').on('click', testConnection);
 
     function testConnection() {

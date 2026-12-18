@@ -40,7 +40,7 @@ use Sprout\Helpers\Form;
 </form>
 
 <script>
-$(document).ready(function()
+$(function()
 {
     $('select[name="subsite_id"]').on('change', function()
     {
