@@ -156,7 +156,7 @@ class Session
             Session::$config['expiration'],
             Kohana::config('cookie.path'),
             Kohana::config('cookie.domain'),
-            Kohana::config('cookie.secure'),
+            Request::protocol() === 'https' ?: Kohana::config('cookie.secure'),
             true    // never allow javascript to access session cookies
         );
 
@@ -261,7 +261,7 @@ class Session
                 Session::$config['expiration'],
                 Kohana::config('cookie.path'),
                 Kohana::config('cookie.domain'),
-                Kohana::config('cookie.secure'),
+                Request::protocol() === 'https' ?: Kohana::config('cookie.secure'),
                 true     // httpOnly flag, i.e. no javascript access
             );
         }
