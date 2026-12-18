@@ -324,7 +324,7 @@ if (!$nav and !$nav_tools) {
 
 
 <script type="text/javascript">
-$(document).ready(function() { $(document).trigger('done'); });
+$(function() { $(document).trigger('done'); });
 </script>
 
 </body>

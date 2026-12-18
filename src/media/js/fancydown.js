@@ -49,7 +49,7 @@
 
 
             // Attach handlers
-            $fancydown.click(function() {
+            $fancydown.on('click', function() {
                 var html;
                 var $drop;
 
@@ -76,19 +76,19 @@
 
                 $drop.find('span[data-val=' + $hidden.val() + ']').addClass('h');
 
-                $drop.find('span.i').mouseover(function () {
+                $drop.find('span.i').on('mouseover', function () {
                     $('#fancydown').find('span.i').removeClass('h');
                     $(this).addClass('h');
                 });
 
-                $drop.find('span.i').click(function() {
+                $drop.find('span.i').on('click', function() {
                     $fancydown.find('span.t').text($(this).text());
                     $hidden.val($(this).attr('data-val'));
 
                     $currfancydown = null;
                     $('#fancydown').remove();
 
-                    $fancydown.change();
+                    $fancydown.trigger('change');
                 });
 
                 $currfancydown = $fancydown;

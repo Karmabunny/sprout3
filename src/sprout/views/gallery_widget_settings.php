@@ -84,7 +84,7 @@ $unique = md5(microtime(true));
 </div>
 
 <script>
-$(document).ready(function() {
+$(function() {
     var unique = '<?php echo Enc::js($unique); ?>';
 
     $('.js--' + unique + ' .js--display-opts').on('change', function() {
@@ -100,6 +100,6 @@ $(document).ready(function() {
         }
     });
 
-    $('.js--' + unique + ' .js--display-opts').change();
+    $('.js--' + unique + ' .js--display-opts').trigger('change');
 })
 </script>

@@ -32,11 +32,11 @@ if (AdminPerms::canAccess('access_operators')) {
 
 
 <script type="text/javascript">
-$(document).ready(function () {
+$(function () {
     var actions = <?php echo json_encode($actions); ?>;
 
     // Category actions box
-    $('li.category a').mouseup(function(event) {
+    $('li.category a').on('mouseup', function(event) {
         if (event.button != 2) return false;
 
         var cat_id = $(this).attr('rel');

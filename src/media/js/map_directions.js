@@ -1,7 +1,7 @@
 /**
 * Renders a map, but also does fun stuff with driving directions
 **/
-$(document).ready(function() {
+$(function() {
     var directionsService = new google.maps.DirectionsService();
     var geocoder = new google.maps.Geocoder();
 
@@ -40,7 +40,7 @@ $(document).ready(function() {
         var directionsDisplay = new google.maps.DirectionsRenderer();
         directionsDisplay.setMap(map);
 
-        $frm.submit(function() {
+        $frm.on('submit', function() {
             request = {
                 origin: $frmTxt.val(),
                 destination: address,

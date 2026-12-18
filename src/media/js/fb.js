@@ -25,7 +25,7 @@ var Fb = {
             var $select = $wrapper.find('.lnk-type');
             var $div = $wrapper.find('.lnk-form');
 
-            $select.change(function() {
+            $select.on('change', function() {
                 var opts = {};
                 opts.field = '_value';
                 opts.type = $select.val();
@@ -53,7 +53,7 @@ var Fb = {
                 $select.triggerHandler('change');
             }
 
-            $select.closest('form').submit(function() {
+            $select.closest('form').on('submit', function() {
                 if ($select.val() == '\\Sprout\\Helpers\\LinkSpecImage') {
                     var obj = {
                         'class': $select.val(),
@@ -116,24 +116,24 @@ var Fb = {
             $elem.on('apply.daterangepicker', function(ev, picker) {
                 $elem.val(picker.startDate.format('DD/MM/YYYY'));
                 $hidden.val(picker.startDate.format('YYYY-MM-DD'));
-                $hidden.change().triggerHandler('change');
+                $hidden.trigger('change').triggerHandler('change');
             });
 
             $elem.on('cancel.daterangepicker', function(ev, picker) {
                 $elem.val('');
-                $hidden.val('').change().triggerHandler('change');
+                $hidden.val('').trigger('change');
             });
 
             $elem.on('change', function(ev) {
-                if ($elem.val() == '') $hidden.val('').change().triggerHandler('change');
+                if ($elem.val() == '') $hidden.val('').trigger('change');
             });
 
             $clear.on('click', function(ev) {
-                $hidden.val('').change().triggerHandler('change');
+                $hidden.val('').trigger('change');
             });
 
             if ($hidden.val() != '' && $hidden.val() != '0000-00-00') {
-                $hidden.change().triggerHandler('change');
+                $hidden.trigger('change');
             }
         });
     },
@@ -526,7 +526,7 @@ var Fb = {
                 $zoom.val(e.target._zoom);
             });
 
-            $search_go.click(function() {
+            $search_go.on('click', function() {
                 $search.attr('disabled', true);
                 $search_go.attr('disabled', true);
                 $.ajax({
@@ -547,10 +547,10 @@ var Fb = {
             });
 
             // Change enter key behaviour so searching doesn't submit the form
-            $search.keypress(function(event) {
+            $search.on('keypress', function(event) {
                 var charCode = event.charCode || event.keyCode;
                 if (charCode == 13) {
-                    window.setTimeout(function(){  $search_go.click();  }, 0);
+                    window.setTimeout(function(){  $search_go.trigger('click');  }, 0);
                     return false;
                 }
             });
@@ -719,7 +719,7 @@ var Fb = {
             });
 
             // Enable the drag-and-drop
-            var opts = $.parseJSON($elem.attr('data-opts'));
+            var opts = JSON.parse($elem.attr('data-opts'));
             if (!opts.scope_el) {
                 opts.scope_el = $(this);
             }
@@ -815,7 +815,7 @@ var Fb = {
             var req_category = parseInt($host.attr('data-req-category'));
 
             // button click
-            $('button.popup-button', $host).click(function() {
+            $('button.popup-button', $host).on('click', function() {
                 // This bound handler will only execute once
                 $(document).one('file.selected', function (e, file_id, filename) {
                     $host.addClass("fs-file-selected");
@@ -848,7 +848,7 @@ var Fb = {
             }
 
             // remove click
-            $('.fs-remove', $host).click(function() {
+            $('.fs-remove', $host).on('click', function() {
                 $host.removeClass("fs-file-selected");
                 $('.fs-hidden', $host).val('');
                 $('.fs-filename', $host).html('No file selected');
@@ -940,10 +940,10 @@ var Fb = {
                 }
             });
             if (min_length == 0) {
-                $value_input.focus(function() {
+                $value_input.on('focus', function() {
                     $(this).autocomplete('search', '');
                 });
-                $value_input.click(function() {
+                $value_input.on('click', function() {
                     $(this).autocomplete('search', '');
                 });
             }
@@ -1084,7 +1084,7 @@ var Fb = {
         $target.on('keydown', function(event) {
             if (event.keyCode == 13) {
                 event.preventDefault();
-                $results.children().first().click();
+                $results.children().first().trigger('click');
             }
         });
 
@@ -1330,7 +1330,7 @@ var Fb = {
     }
 };
 
-$(document).ready(function(){
+$(function(){
     Fb.initAll($('body'));
 
     // Prevent autocomplete width from overflowing

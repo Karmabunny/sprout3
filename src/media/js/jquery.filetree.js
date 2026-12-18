@@ -27,12 +27,12 @@
 // 1.00 - released (24 March 2008)
 //
 // TERMS OF USE
-// 
+//
 // This plugin is dual-licensed under the GNU General Public License and the MIT License and
-// is copyright 2008 A Beautiful Site, LLC. 
+// is copyright 2008 A Beautiful Site, LLC.
 //
 if(jQuery) (function($){
-	
+
 	$.extend($.fn, {
 		fileTree: function(o, h) {
 			// Defaults
@@ -48,9 +48,9 @@ if(jQuery) (function($){
 			if( o.multiFolder == undefined ) o.multiFolder = true;
 			if( o.loadMessage == undefined ) o.loadMessage = 'Loading...';
 			if( o.showNodes == undefined ) o.showNodes = [];
-			
+
 			$(this).each( function() {
-				
+
 				function showTree(c, t) {
 					$(c).addClass('wait');
 					$(".jqueryFileTree.start").remove();
@@ -65,9 +65,9 @@ if(jQuery) (function($){
 						}
 					});
 				}
-				
+
 				function bindTree(t, dirname) {
-					$(t).find('LI A').bind(o.folderEvent, function() {
+					$(t).find('LI A').on(o.folderEvent, function() {
 						if( $(this).parent().hasClass('directory') ) {
 							if( $(this).parent().hasClass('collapsed') ) {
 								// Expand
@@ -90,22 +90,22 @@ if(jQuery) (function($){
 						}
 						return false;
 					});
-					
-					$(t).find('LI A').mouseup(function(event) {
+
+					$(t).find('LI A').on('mouseup', function(event) {
 						if (event.button == 2) {
 							nav_actions(this);
 						}
-						
+
 						event.stopPropagation();
 						return false;
 					});
-					
+
 					$(t).find('LI A').each(function(i) {
 						this.oncontextmenu = function() {return false;};
 					});
-					
+
 					// Prevent A from triggering the # on non-click events
-					if( o.folderEvent.toLowerCase != 'click' ) $(t).find('LI A').bind('click', function() { return false; });
+					if( o.folderEvent.toLowerCase != 'click' ) $(t).find('LI A').on('click', function() { return false; });
 				}
 				// Loading message
 				$(this).html('<ul class="jqueryFileTree start"><li class="wait">' + o.loadMessage + '<li></ul>');
@@ -114,5 +114,5 @@ if(jQuery) (function($){
 			});
 		}
 	});
-	
+
 })(jQuery);

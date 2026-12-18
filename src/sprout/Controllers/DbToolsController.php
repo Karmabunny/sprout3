@@ -91,6 +91,7 @@ use Sprout\Helpers\Validator;
 use Sprout\Helpers\Validity;
 use Sprout\Helpers\PhpView;
 use Sprout\Helpers\AI\OpenAiApi;
+use Sprout\Helpers\Jquery;
 use Sprout\Helpers\Media;
 use Sprout\Helpers\Security;
 use Sprout\Helpers\WorkerCtrl;
@@ -1199,8 +1200,8 @@ class DbToolsController extends Controller
     {
         ?>
         <script type="text/javascript">
-        $(document).ready(function() {
-            $('a.next-toggle').click(function() {
+        $(function() {
+            $('a.next-toggle').on('click', function() {
                 $(this).next().toggle();
                 return false;
             });
@@ -1218,7 +1219,7 @@ class DbToolsController extends Controller
         ?>
         <p><a class="preview" id="select-all-none" href="#">Select all/none</a></p>
         <script type="text/javascript">
-        $('#select-all-none').click(function(){
+        $('#select-all-none').on('click', function(){
             var all_checked = true;
             $("input[name*='tables[']").each(function() {
                 if (!$(this).prop('checked')) all_checked = false;
@@ -3262,7 +3263,7 @@ class DbToolsController extends Controller
             }
         }
 
-        Needs::fileGroup('jquery.ui.min');
+        Needs::addHeadNeed(Jquery::script('jqueryui', 'admin'));
 
         $content = new PhpView('sprout/dbtools/skin_test_content');
         $email = new PhpView('sprout/email/testing_long');

@@ -39,16 +39,16 @@ var docImport = {'selector' : '#<?php echo $elemid; ?>'};
 }
 </style>
 <script>
-$(document).ready(function() {
-    $('#doc-import-upload').change(function() {
-        $('#doc-import-form').submit();
+$(function() {
+    $('#doc-import-upload').on('change', function() {
+        $('#doc-import-form').trigger('submit');
     });
 
     $('#doc-import-iframe').on("load", function() {
         var nfo = $(this).contents().find('div').text();
         if (nfo == '') return;
 
-        nfo = $.parseJSON(nfo);
+        nfo = JSON.parse(nfo);
         if (nfo.error) {
             alert(nfo.error);
             return;

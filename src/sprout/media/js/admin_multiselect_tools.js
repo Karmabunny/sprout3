@@ -1,7 +1,7 @@
 /**
 * Clicking on checkboxes to show/hide the additional tools
 **/
-$(document).ready(function() {
+$(function() {
     var tagUI;
     var tagURL;
 
@@ -24,11 +24,11 @@ $(document).ready(function() {
 
 
     // Tag link
-    $('.multiple-add-tag').click(function(e) {
+    $('.multiple-add-tag').on('click', function(e) {
         tagURL = $(this).attr('href');
         $.facebox(tagUI, 'multiselect-popup');
 
-        $('.multiselect-popup .popup-dummy-form').submit(tag_action);
+        $('.multiselect-popup .popup-dummy-form').on('submit', tag_action);
 
         e.stopImmediatePropagation();
         return false;
@@ -58,13 +58,13 @@ $(document).ready(function() {
 
 
     // Other links
-    $('a.selection-action').click(function() {
-        $('form.selection-action').attr('action', $(this).attr('href')).submit();
+    $('a.selection-action').on('click', function() {
+        $('form.selection-action').attr('action', $(this).attr('href')).trigger('submit');
         return false;
     });
 
     // If one or more ticked, show the links box
-    $('.selection input, .selection-all input').change(function() {
+    $('.selection input, .selection-all input').on('change', function() {
         if ($('.selection input:checked').length) {
             $('.selected-tools').show();
         } else {

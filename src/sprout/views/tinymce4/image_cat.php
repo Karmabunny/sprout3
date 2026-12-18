@@ -18,7 +18,7 @@ use Sprout\Helpers\Enc;
 use Sprout\Helpers\File;
 ?>
 <script>
-$(document).ready(function() {
+$(function() {
     $(".gallery-wrap > a").matchHeight();
 });
 </script>

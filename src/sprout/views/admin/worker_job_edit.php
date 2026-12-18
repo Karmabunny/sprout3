@@ -84,7 +84,7 @@ use Sprout\Helpers\File;
 <pre class="log"><?= Enc::html($data['log'] ?? ''); ?></pre>
 
 <script>
-$(document).ready(function() {
+$(function() {
     var intervalID;
     var status_names = <?= json_encode(Constants::$job_status); ?>;
 

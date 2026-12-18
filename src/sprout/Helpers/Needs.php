@@ -396,7 +396,7 @@ class Needs
     {
         if (count(self::$needs) == 0) return '';
 
-        $out = '<script>$(document).ready(function(){' . PHP_EOL;
+        $out = '<script>$(function(){' . PHP_EOL;
 
         foreach (self::$needs as $tag) {
             $tag = trim(self::replacePathsString($tag));

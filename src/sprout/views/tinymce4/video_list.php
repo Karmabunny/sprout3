@@ -39,8 +39,8 @@ echo $toolbar;
 </ul>
 
 <script>
-$(document).ready(function(){
-    $("a[data-src]").click(function(){
+$(function(){
+    $("a[data-src]").on('click', function(){
         TinyMCE4.setUrl($(this).attr("data-src"));
         TinyMCE4.setField("Title", $(this).attr("data-title"));
         TinyMCE4.closePopup();

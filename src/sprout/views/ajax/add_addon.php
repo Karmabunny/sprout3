@@ -38,8 +38,8 @@ use Sprout\Helpers\Enc;
 </style>
 
 <script>
-$(document).ready(function() {
-    $('.add-widget-list .button').click(function() {
+$(function() {
+    $('.add-widget-list .button').on('click', function() {
         var $widget = $(this).closest('.widget');
         $('#wl-<?php echo Enc::js($field_name); ?>').trigger('add-widget', [$widget.attr('data-name'), $widget.find('b').text()]);
         $(document).trigger('close.facebox');

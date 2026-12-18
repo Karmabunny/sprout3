@@ -12,7 +12,7 @@
  *
  * Usage:
  *
- *  jQuery(document).ready(function() {
+ *  jQuery(function() {
  *    jQuery('a[rel*=facebox]').facebox()
  *  })
  *
@@ -58,7 +58,7 @@
  *
  *  Simply bind a function to any of these hooks:
  *
- *   $(document).bind('reveal.facebox', function() { ...stuff to do after the facebox and contents are revealed... })
+ *   $(document).on('reveal.facebox', function() { ...stuff to do after the facebox and contents are revealed... })
  *
  */
 (function($) {
@@ -69,7 +69,7 @@
     else if (data.image) fillFaceboxFromImage(data.image)
     else if (data.div) fillFaceboxFromHref(data.div)
     else if (data.content) $.facebox.reveal(data.content, klass, 'html')
-    else if ($.isFunction(data)) data.call($)
+    else if (typeof data === 'function') data.call($)
     else $.facebox.reveal(data, klass, 'html')
   }
 
@@ -114,7 +114,7 @@
         left:  ($(document).width() - $('#facebox').width()) / 2
       }).show()
 
-      $(document).bind('keydown.facebox', function(e) {
+      $(document).on('keydown.facebox', function(e) {
         if (e.keyCode == 27) $.facebox.close()
         return true
       })
@@ -162,7 +162,7 @@
       return false
     }
 
-    return this.click(clickHandler)
+    return this.on('click', clickHandler)
   }
 
   /*
@@ -191,7 +191,7 @@
       preload.slice(-1).src = $(this).css('background-image').replace(/url\((.+)\)/, '$1')
     })
 
-    $('#facebox .close').click($.facebox.close)
+    $('#facebox .close').on('click', $.facebox.close)
   }
 
   // getPageScroll() by quirksmode.com
@@ -287,9 +287,9 @@
         .fadeIn(200);
 
       if ($.facebox.settings.overlayClose) {
-        $('#facebox_overlay').click(function() { $(document).trigger('close.facebox') })
+        $('#facebox_overlay').on('click', function() { $(document).trigger('close.facebox') })
       } else {
-        $('#facebox_overlay').click(function() {
+        $('#facebox_overlay').on('click', function() {
           $('#facebox').stop(true, true);
           $('#facebox').animate({'top': '-=20px'}, 25);
           for (i = 0; i < 3; ++i) {
@@ -319,8 +319,8 @@
    * Bindings
    */
 
-  $(document).bind('close.facebox', function() {
-    $(document).unbind('keydown.facebox')
+  $(document).on('close.facebox', function() {
+    $(document).off('keydown.facebox')
     $('#facebox').fadeOut(function() {
       $('#facebox .content').removeClass().addClass('content');
       hideOverlay();
@@ -332,7 +332,7 @@
 
 
 
-$(document).ready(function() {
+$(function() {
     $('a[rel=facebox]').facebox();
     $('a[rel=popup_box]').facebox();
 });

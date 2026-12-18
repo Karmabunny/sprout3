@@ -27,7 +27,7 @@ Form::setErrors($errors);
 
 <?php if (!empty($image_too_large)): ?>
     <script type="text/javascript">
-    $(document).ready(function(){
+    $(function(){
         $(".file-upload__item__feedback__response--error").closest('.file-upload__item').addClass("file-upload__item--completed");
     });
     </script>
@@ -44,7 +44,7 @@ Form::setErrors($errors);
 
 <?php if (!empty($unsupported_image_type)): ?>
     <script type="text/javascript">
-    $(document).ready(function(){
+    $(function(){
         $(".file-upload__item__feedback__response--error").closest('.file-upload__item').addClass("file-upload__item--completed");
     });
     </script>
@@ -56,7 +56,7 @@ Form::setErrors($errors);
 
 <?php if (!empty($error)): ?>
     <script type="text/javascript">
-    $(document).ready(function(){
+    $(function(){
         $(".file-upload__item__feedback__response--error").closest('.file-upload__item').addClass("file-upload__item--completed");
     });
     </script>

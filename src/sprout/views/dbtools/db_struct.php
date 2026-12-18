@@ -10,9 +10,9 @@ Form::setData($_GET);
 /**
  * Sort the table by clicking on the column headers
  */
-$(document).ready(function()
+$(function()
 {
-    $('th').click(function()
+    $('th').on('click', function()
     {
         var table = $(this).parents('table').eq(0);
         var rows = table.find('tr:gt(0)').toArray().sort(comparer($(this).index()));
@@ -26,7 +26,7 @@ $(document).ready(function()
         return function(a, b)
         {
             var valA = getCellValue(a, index), valB = getCellValue(b, index);
-            return $.isNumeric(valA) && $.isNumeric(valB) ? valA - valB : valA.toString().localeCompare(valB);
+            return isFinite(parseFloat(valA)) && isFinite(parseFloat(valB)) ? valA - valB : valA.toString().localeCompare(valB);
         }
     }
 
