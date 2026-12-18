@@ -127,6 +127,7 @@ class PerRecordPerms
         if (!is_array($cat_ids)) $cat_ids = [];
 
         $cat_ids = array_intersect($cat_ids, $all_cat_ids);
+        if (empty($cat_ids)) return;
 
         // Always include primary administrators
         try {
